@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaSection from '../components/sections/CtaSection.astro';
+---
+
+<BaseLayout
+  title="Quem Somos | Schuck & Martins Contabilidade"
+  description="Fundada em 2019 em Lajeado/RS. 280 clientes ativos. 19 especialistas. Conheca a historia e a equipe da Schuck & Martins."
+>
+  <Header slot="header" currentPage="/quem-somos" />
+
+  <Hero
+    variant="internal"
+    badge="Sobre nos"
+    headline="A contabilidade que nasceu pra ser proxima"
+    subheadline="Fundada em 2019 em Lajeado/RS. 280 clientes ativos. 19 especialistas. Um jeito de trabalhar que coloca o empresario no centro da conversa."
+    cta=""
+  />
+
+  <!-- Historia -->
+  <section class="py-28 md:py-36 bg-surface-cream">
+    <div class="mx-auto max-w-[800px] px-5 md:px-8 lg:px-16">
+      <div class="space-y-6 text-text-secondary leading-relaxed text-lg font-normal" data-animate>
+        <p>
+          A Schuck & Martins nasceu em 2019 com uma premissa simples: o empresario merece um contador que atenda o telefone. Vinicius Schuck e Guilherme Martins viram que a maioria dos escritorios contabeis tratava o cliente como numero de protocolo. Guia gerada, obrigacao cumprida, proximo. Ninguem perguntava se o regime tributario fazia sentido, se o imposto podia ser menor, se o caixa estava saudavel.
+        </p>
+        <p>
+          O escritorio comecou pequeno, com poucos clientes e uma decisao: so aceitar demanda que pudesse entregar com qualidade. Cada cliente novo entrava com grupo de WhatsApp proprio, acesso direto a equipe e reuniao de alinhamento. Nao era modelo escalavel no papel. Mas era o modelo que fazia o cliente ficar.
+        </p>
+        <p>
+          Em seis anos, a equipe cresceu pra 19 pessoas. A carteira passou de 280 clientes ativos, espalhados por todo o Brasil. O escritorio se especializou em Lucro Real, planejamento tributario e COMPETE ES — areas que exigem profundidade tecnica e atencao constante. O atendimento proximo continuou. Nenhum cliente precisa ligar duas vezes pra ter resposta.
+        </p>
+        <p>
+          A Schuck & Martins nao tenta ser o maior escritorio do Rio Grande do Sul. Tenta ser o que mais se importa com o resultado de quem esta do outro lado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Missao, Visao, Valores -->
+  <section class="py-28 md:py-36 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[30px]">
+        <!-- Missao -->
+        <div class="p-8 md:p-10 rounded-[30px] bg-surface-cream border border-border shadow-card" data-animate>
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl text-text-primary">O que nos move</h3>
+          <p class="mt-4 text-text-secondary leading-relaxed font-normal text-[15px]">
+            Entregar servicos contabeis, financeiros e empresariais de forma personalizada. Cada cliente tem uma operacao diferente. A contabilidade precisa refletir isso — nao ser um pacote padrao com o nome trocado.
+          </p>
+        </div>
+
+        <!-- Visao -->
+        <div class="p-8 md:p-10 rounded-[30px] bg-surface-cream border border-border shadow-card" data-animate data-delay="100">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl text-text-primary">Onde queremos chegar</h3>
+          <p class="mt-4 text-text-secondary leading-relaxed font-normal text-[15px]">
+            Ser reconhecida no Rio Grande do Sul pelo atendimento e pelas solucoes contabeis que geram resultado real: rentabilidade e crescimento pra quem esta com a gente.
+          </p>
+        </div>
+
+        <!-- Valores -->
+        <div class="p-8 md:p-10 rounded-[30px] bg-surface-cream border border-border shadow-card" data-animate data-delay="200">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl text-text-primary">O que acreditamos</h3>
+          <ul class="mt-4 space-y-3">
+            <li class="text-text-secondary leading-relaxed font-normal text-[15px]">
+              <strong class="text-text-primary font-semibold">Simplicidade com inovacao</strong> — Processos claros, ferramentas atualizadas, linguagem sem jargao
+            </li>
+            <li class="text-text-secondary leading-relaxed font-normal text-[15px]">
+              <strong class="text-text-primary font-semibold">Adaptacao</strong> — Quando a legislacao muda, a gente muda junto. Antes de dar problema
+            </li>
+            <li class="text-text-secondary leading-relaxed font-normal text-[15px]">
+              <strong class="text-text-primary font-semibold">Comprometimento e jogo limpo</strong> — Fazemos o que combinamos. Sem letra miuda
+            </li>
+            <li class="text-text-secondary leading-relaxed font-normal text-[15px]">
+              <strong class="text-text-primary font-semibold">Respeito as pessoas</strong> — Cliente, colaborador, parceiro. Todo mundo no mesmo nivel
+            </li>
+            <li class="text-text-secondary leading-relaxed font-normal text-[15px]">
+              <strong class="text-text-primary font-semibold">Comunicacao direta</strong> — Resposta rapida, linguagem franca, sem enrolacao
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Socios -->
+  <section class="py-28 md:py-36 bg-surface-cream">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="text-center" data-animate>
+        <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
+          <span>&#10022;</span>
+          Lideranca
+        </span>
+        <h2 class="text-text-primary">
+          Quem esta a frente
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-[30px] max-w-4xl mx-auto mt-14">
+        <!-- Vinicius -->
+        <button
+          type="button"
+          class="team-card text-center p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora cursor-pointer"
+          data-animate
+          data-member="vinicius"
+        >
+          <div class="mx-auto h-32 w-32 rounded-full bg-surface-cream border border-border flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl text-text-primary">Vinicius Schuck</h3>
+          <p class="text-primary font-semibold text-sm mt-1">Socio tecnico</p>
+          <p class="mt-4 text-text-secondary leading-relaxed text-[15px] font-normal">
+            Responsavel pelos clientes de maior porte e pelas operacoes tributarias complexas. Clique para saber mais.
+          </p>
+        </button>
+
+        <!-- Guilherme -->
+        <button
+          type="button"
+          class="team-card text-center p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora cursor-pointer"
+          data-animate
+          data-delay="100"
+          data-member="guilherme"
+        >
+          <div class="mx-auto h-32 w-32 rounded-full bg-surface-cream border border-border flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl text-text-primary">Guilherme Martins</h3>
+          <p class="text-primary font-semibold text-sm mt-1">Socio comercial</p>
+          <p class="mt-4 text-text-secondary leading-relaxed text-[15px] font-normal">
+            Primeiro ponto de contato de quem chega na Schuck & Martins. Clique para saber mais.
+          </p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Member Modal -->
+  <div
+    id="team-modal-overlay"
+    class="fixed inset-0 z-[70] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-250"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Backdrop -->
+    <div id="team-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+    <!-- Modal -->
+    <div
+      id="team-modal"
+      class="relative rounded-[30px] bg-white max-w-lg w-[calc(100%-2rem)] p-8 md:p-10 scale-95 opacity-0 transition-all duration-250 max-h-[90vh] overflow-y-auto"
+    >
+      <!-- Close button -->
+      <button
+        id="team-modal-close"
+        type="button"
+        class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-surface-cream hover:bg-gray-200 transition-colors duration-200"
+        aria-label="Fechar"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <!-- Content (filled by JS) -->
+      <div class="text-center">
+        <div id="modal-avatar" class="mx-auto h-[120px] w-[120px] rounded-full bg-surface-cream border border-border flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+          </svg>
+        </div>
+        <h3 id="modal-name" class="font-heading text-[28px] text-text-primary leading-tight"></h3>
+        <p id="modal-role" class="text-primary font-semibold text-base mt-1"></p>
+      </div>
+
+      <p id="modal-bio" class="mt-6 text-text-secondary leading-relaxed text-base font-normal text-left"></p>
+
+      <div id="modal-tags" class="mt-6 flex flex-wrap gap-2"></div>
+
+      <div id="modal-linkedin-container" class="mt-6 hidden">
+        <a
+          id="modal-linkedin"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          Ver no LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const members: Record<string, {
+      name: string;
+      role: string;
+      bio: string;
+      tags: string[];
+      linkedin?: string;
+    }> = {
+      vinicius: {
+        name: 'Vinicius Schuck',
+        role: 'Socio tecnico',
+        bio: 'Responsavel pelos clientes de maior porte e pelas operacoes tributarias complexas. Vinicius lidera o planejamento tributario, a gestao de Lucro Real e os projetos de regularizacao. Quando o caso exige profundidade tecnica, ele esta na linha de frente. Fundou a Schuck & Martins em 2019 com a premissa de entregar contabilidade consultiva — nao apenas processar guias. Registrado no CRC RS-100082, acompanha de perto cada operacao complexa que entra no escritorio.',
+        tags: ['Lucro Real', 'Planejamento Tributario', 'COMPETE ES', 'CRC RS-100082', 'Regularizacao Fiscal'],
+        linkedin: 'https://www.linkedin.com/company/schuck-martins/',
+      },
+      guilherme: {
+        name: 'Guilherme Martins',
+        role: 'Socio comercial',
+        bio: 'Primeiro ponto de contato de quem chega na Schuck & Martins. Guilherme conduz as reunioes iniciais, monta propostas e faz o acompanhamento de cada cliente no dia a dia. Se voce mandou mensagem, ele respondeu. Responsavel pelo crescimento comercial do escritorio, transformou o atendimento proximo em diferencial competitivo. Cada cliente novo passa por ele antes de entrar na carteira — e continua tendo acesso direto mesmo depois.',
+        tags: ['Relacionamento Comercial', 'Propostas', 'Atendimento ao Cliente', 'Onboarding', 'Follow-up'],
+      },
+    };
+
+    const overlay = document.getElementById('team-modal-overlay')!;
+    const modal = document.getElementById('team-modal')!;
+    const modalName = document.getElementById('modal-name')!;
+    const modalRole = document.getElementById('modal-role')!;
+    const modalBio = document.getElementById('modal-bio')!;
+    const modalTags = document.getElementById('modal-tags')!;
+    const modalLinkedinContainer = document.getElementById('modal-linkedin-container')!;
+    const modalLinkedin = document.getElementById('modal-linkedin')! as HTMLAnchorElement;
+    const closeBtn = document.getElementById('team-modal-close')!;
+
+    function openModal(memberId: string) {
+      const data = members[memberId];
+      if (!data) return;
+
+      modalName.textContent = data.name;
+      modalRole.textContent = data.role;
+      modalBio.textContent = data.bio;
+
+      // Tags
+      modalTags.innerHTML = data.tags
+        .map(t => `<span class="inline-block rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-semibold text-primary">${t}</span>`)
+        .join('');
+
+      // LinkedIn
+      if (data.linkedin) {
+        modalLinkedinContainer.classList.remove('hidden');
+        modalLinkedin.href = data.linkedin;
+      } else {
+        modalLinkedinContainer.classList.add('hidden');
+      }
+
+      // Show
+      overlay.classList.remove('pointer-events-none');
+      overlay.classList.remove('opacity-0');
+      overlay.setAttribute('aria-hidden', 'false');
+      modal.classList.remove('scale-95', 'opacity-0');
+      modal.classList.add('scale-100', 'opacity-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.add('opacity-0');
+      modal.classList.remove('scale-100', 'opacity-100');
+      modal.classList.add('scale-95', 'opacity-0');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      setTimeout(() => {
+        overlay.classList.add('pointer-events-none');
+      }, 250);
+    }
+
+    // Open on card click
+    document.querySelectorAll('.team-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const memberId = (card as HTMLElement).dataset.member;
+        if (memberId) openModal(memberId);
+      });
+    });
+
+    // Close handlers
+    closeBtn.addEventListener('click', closeModal);
+    document.getElementById('team-modal-backdrop')!.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+  <CtaSection
+    headline="Quer conhecer o escritorio por dentro?"
+    subheadline="Agenda uma conversa. A gente apresenta a equipe, entende sua operacao e mostra como podemos ajudar."
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>

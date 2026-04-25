@@ -1,0 +1,50 @@
+---
+interface Pain {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  sectionTitle: string;
+  badge?: string;
+  pains: Pain[];
+}
+
+const { sectionTitle, badge, pains } = Astro.props;
+---
+
+<section class="py-28 md:py-36 bg-surface">
+  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+    <div class="text-center" data-animate>
+      {badge && (
+        <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
+          <span>&#10022;</span>
+          {badge}
+        </span>
+      )}
+      <h2 class="text-text-primary">
+        {sectionTitle}
+      </h2>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-[30px]">
+      {pains.map((pain, i) => (
+        <div class="flex gap-5 p-8 rounded-[30px] bg-surface-cream border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora" data-animate data-delay={`${i * 100}`}>
+          <div class="shrink-0 mt-1">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m15 9-6 6"/>
+                <path d="m9 9 6 6"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-heading text-lg text-text-primary">{pain.title}</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{pain.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

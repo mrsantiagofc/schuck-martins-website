@@ -1,0 +1,79 @@
+---
+// src/components/PageTransition.astro
+---
+
+<div id="page-transition-overlay"></div>
+
+<style>
+  #page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0069b1;
+    z-index: 9999;
+    pointer-events: none;
+    /* Escondido abaixo do viewport */
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+</style>
+
+<script>
+  const overlay = document.getElementById('page-transition-overlay');
+  if (!overlay) throw new Error('No overlay');
+
+  // --- ENTRADA DA NOVA PAGINA ---
+  // Se veio de uma navegacao, overlay esta "cobrindo" — anima saida para cima
+  if (sessionStorage.getItem('sm-navigating') === '1') {
+    sessionStorage.removeItem('sm-navigating');
+    // Define imediatamente cobrindo (sem transicao)
+    overlay.style.transition = 'none';
+    overlay.style.transform = 'translateY(0%)';
+    // Forca reflow
+    overlay.getBoundingClientRect();
+    // Anima saida: cortina sobe revelando a nova pagina
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        overlay.style.transition =
+          'transform 0.6s cubic-bezier(0.76, 0, 0.24, 1)';
+        overlay.style.transform = 'translateY(-100%)';
+      });
+    });
+  }
+
+  // --- SAIDA DA PAGINA ATUAL ---
+  // Intercepta cliques em links internos
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    // Ignora externos, ancoras, WhatsApp, tel, mailto
+    if (
+      !href.startsWith('/') ||
+      href.startsWith('//') ||
+      href.includes('#') ||
+      href.includes('wa.me') ||
+      link.target === '_blank'
+    )
+      return;
+
+    // Ignora se ja esta na mesma pagina
+    if (href === window.location.pathname) return;
+
+    e.preventDefault();
+
+    // Anima entrada: cortina sobe da parte inferior cobrindo tudo
+    overlay.style.transition =
+      'transform 0.6s cubic-bezier(0.76, 0, 0.24, 1)';
+    overlay.style.transform = 'translateY(0%)';
+
+    // Navega apos a animacao terminar
+    setTimeout(() => {
+      sessionStorage.setItem('sm-navigating', '1');
+      window.location.href = href;
+    }, 620);
+  });
+</script>

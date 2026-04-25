@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/logos/logo-horizontal.png';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-surface-dark text-white">
+  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+      <!-- Logo e descricao -->
+      <div class="md:col-span-2">
+        <div class="mb-4">
+          <Image
+            src={logoHorizontal}
+            alt="Schuck & Martins Contabilidade"
+            width={200}
+            height={50}
+            class="h-10 w-auto brightness-0 invert"
+          />
+        </div>
+        <p class="text-sm text-white/50 max-w-sm leading-relaxed font-normal">
+          Contabilidade proativa para empresas que querem pagar menos imposto,
+          ter mais controle e crescer com seguranca.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white/80">Paginas</h4>
+        <nav class="flex flex-col gap-2.5" aria-label="Links do footer">
+          <a href="/" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Home</a>
+          <a href="/quem-somos" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Quem Somos</a>
+          <a href="/servicos" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Servicos</a>
+          <a href="/resultados" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Resultados</a>
+          <a href="https://onvio.com.br" target="_blank" rel="noopener noreferrer" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Area do Cliente</a>
+        </nav>
+      </div>
+
+      <!-- Contato -->
+      <div>
+        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white/80">Contato</h4>
+        <div class="flex flex-col gap-2.5">
+          <a href="https://wa.me/555128500105" target="_blank" rel="noopener noreferrer" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">
+            (51) 2850-0105
+          </a>
+          <p class="text-sm text-white/50 font-normal">Lajeado/RS</p>
+          <div class="flex gap-4 mt-2">
+            <a href="https://www.instagram.com/schuck.martins/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white/40 hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.facebook.com/schuckemartins" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/40 hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/schuck-martins/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-white/40 hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-white/30 font-normal">
+        &copy; {currentYear} Schuck & Martins Contabilidade. Todos os direitos reservados.
+      </p>
+      <p class="text-xs text-white/30 font-semibold">
+        CRC RS-100082
+      </p>
+    </div>
+  </div>
+</footer>

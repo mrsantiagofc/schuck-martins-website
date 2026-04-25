@@ -1,17 +1,134 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import SocialProofBar from '../components/sections/SocialProofBar.astro';
+import PainPoints from '../components/sections/PainPoints.astro';
+import Solution from '../components/sections/Solution.astro';
+import CaseHighlight from '../components/sections/CaseHighlight.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import CtaSection from '../components/sections/CtaSection.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Schuck & Martins Contabilidade | Planejamento Tributario Proativo"
+  description="Contabilidade que faz planejamento tributario antes do problema aparecer. 280 empresas ja pagam menos imposto. Fale com a gente no WhatsApp."
+>
+  <Header slot="header" currentPage="/" />
+
+  <Hero
+    variant="home"
+    badge="Contabilidade proativa"
+    headline="Menos imposto. Mais resultado."
+    subheadline="A Schuck & Martins faz planejamento tributario antes do problema aparecer. 280 empresas ja pagam menos imposto por causa disso."
+    secondaryCta="Conheca nossos servicos"
+    secondaryCtaHref="/servicos"
+  />
+
+  <SocialProofBar
+    stats={[
+      { number: '280', label: 'clientes ativos em todo o Brasil' },
+      { number: '19', label: 'especialistas na equipe' },
+      { number: '+6 anos', label: 'de operacao ininterrupta' },
+      { number: 'CRC RS-100082', label: 'registro ativo no CRC' },
+    ]}
+  />
+
+  <PainPoints
+    badge="O problema"
+    sectionTitle="Reconhece alguma dessas situacoes?"
+    pains={[
+      {
+        title: 'Imposto alto sem explicacao',
+        description: 'Voce paga a guia todo mes, mas ninguem nunca sentou com voce pra mostrar se da pra pagar menos. O numero chega pronto e voce aceita.',
+      },
+      {
+        title: 'Contador que some',
+        description: 'Voce manda mensagem, espera dois dias, manda de novo. A resposta vem generica, quando vem. Decisoes ficam paradas porque falta uma informacao que o contador nao responde.',
+      },
+      {
+        title: 'Medo do Fisco',
+        description: 'Voce nao tem certeza se esta tudo certo. Obrigacoes fiscais, prazos, enquadramentos. A duvida fica, e junto com ela o medo de uma multa que voce nem sabe que existe.',
+      },
+      {
+        title: 'Zero visibilidade financeira',
+        description: 'Voce fatura, paga fornecedor, paga imposto, e no fim do mes nao sabe quanto sobrou de verdade. A contabilidade entrega numeros, mas ninguem traduz o que eles significam pro seu caixa.',
+      },
+    ]}
+  />
+
+  <Solution
+    badge="A solucao"
+    sectionTitle="O que muda quando a contabilidade trabalha a seu favor"
+    diferenciais={[
+      {
+        icon: 'chart',
+        title: 'Planejamento tributario proativo',
+        description: 'A gente nao espera voce perguntar se o imposto esta alto. A equipe tributaria analisa seu regime, suas operacoes e suas notas todo mes. Se existe forma legal de pagar menos, voce fica sabendo antes da guia sair.',
+      },
+      {
+        icon: 'message',
+        title: 'Contador acessivel, de verdade',
+        description: 'Cada cliente tem um grupo de WhatsApp com a equipe responsavel. Duvida respondida no mesmo dia. Reuniao quando voce precisa, nao quando encaixa na agenda do escritorio.',
+      },
+      {
+        icon: 'bar-chart',
+        title: 'Informacao em tempo real',
+        description: 'Voce acompanha o que esta acontecendo na sua empresa sem esperar o fechamento do mes. Relatorios atualizados, numeros traduzidos, decisoes com base em dado concreto.',
+      },
+      {
+        icon: 'shield',
+        title: 'Especialistas em Lucro Real e COMPETE ES',
+        description: 'Empresas de medio porte e operacoes complexas precisam de contabilidade que entenda regimes tributarios alem do Simples. A Schuck & Martins tem equipe dedicada a Lucro Real e e referencia no programa COMPETE ES do Espirito Santo.',
+      },
+    ]}
+  />
+
+  <CaseHighlight
+    badge="Case real"
+    sectionTitle="R$60 mil a menos de imposto. Todo mes."
+    description="A Sul Doces fatura entre R$1,5 milhao e R$2 milhoes por mes. Quando chegou na Schuck & Martins, pagava 8% de imposto sobre o faturamento. Depois do planejamento tributario, a aliquota caiu para 2%. O resultado: mais de R$60 mil de economia mensal — dinheiro que voltou pro caixa da empresa."
+    cta="Quer saber quanto sua empresa pode economizar? Fale com a gente"
+    statBefore="8%"
+    statAfter="2%"
+    statBeforeLabel="Aliquota anterior"
+    statAfterLabel="Aliquota atual"
+  />
+
+  <ServicesGrid
+    badge="Servicos"
+    sectionTitle="O que fazemos pela sua empresa"
+    services={[
+      {
+        title: 'Contabilidade Mensal para Empresas',
+        description: 'Impostos, escrituracao, folha de pagamento e obrigacoes fiscais num servico so. A equipe acompanha a operacao todo mes e avisa antes de qualquer prazo vencer. Simples Nacional, Lucro Presumido e Lucro Real.',
+      },
+      {
+        title: 'Societario, Abertura e Movimentacoes',
+        description: 'Da abertura do CNPJ ate a baixa. Contrato social, entrada e saida de socios, mudanca de endereco, alvaras, inscricoes e regularizacao. Cada etapa conduzida sem voce precisar correr atras de orgao publico.',
+      },
+      {
+        title: 'Declaracoes de IR e Pessoa Fisica',
+        description: 'IRPF, malha fina, produtor rural, ganho de capital e carne-leao. Analise completa de bens, rendimentos e deducoes pra voce declarar certo e pagar o minimo possivel dentro da lei.',
+      },
+      {
+        title: 'Planejamento e Consultoria Tributaria',
+        description: 'Revisao da carga tributaria, comparativo entre regimes e recuperacao de impostos pagos a mais. Pra empresas que cresceram e precisam de analise tecnica antes de tomar decisao fiscal.',
+      },
+      {
+        title: 'Organizacao Financeira e Gestao Empresarial',
+        description: 'Fluxo de caixa, analise de resultados, indicadores de gestao e diagnostico empresarial. Pra quem fatura mas nao sabe quanto sobra de lucro no fim do mes.',
+      },
+    ]}
+    linkText="Ver todos os servicos"
+    linkHref="/servicos"
+  />
+
+  <CtaSection
+    headline="280 empresas ja trocaram duvida por clareza"
+    subheadline="Conversa sem compromisso. Voce conta sua situacao, a gente mostra o que pode mudar."
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>

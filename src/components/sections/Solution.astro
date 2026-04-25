@@ -1,0 +1,50 @@
+---
+interface Diferencial {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface Props {
+  sectionTitle: string;
+  badge?: string;
+  diferenciais: Diferencial[];
+}
+
+const { sectionTitle, badge, diferenciais } = Astro.props;
+
+const icons: Record<string, string> = {
+  'chart': '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  'message': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  'bar-chart': '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+  'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+};
+---
+
+<section class="py-28 md:py-36 bg-surface-cream">
+  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+    <div class="text-center" data-animate>
+      {badge && (
+        <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
+          <span>&#10022;</span>
+          {badge}
+        </span>
+      )}
+      <h2 class="text-text-primary">
+        {sectionTitle}
+      </h2>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-[30px]">
+      {diferenciais.map((dif, i) => (
+        <div class="p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora" data-animate data-delay={`${i * 100}`}>
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[dif.icon] || icons['chart']} />
+          </div>
+          <h3 class="mt-6 font-heading text-xl text-text-primary">{dif.title}</h3>
+          <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{dif.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

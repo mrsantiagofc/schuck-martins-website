@@ -1,0 +1,227 @@
+---
+interface Props {
+  headline: string;
+  subheadline: string;
+  badge?: string;
+  cta?: string;
+  ctaHref?: string;
+  secondaryCta?: string;
+  secondaryCtaHref?: string;
+  variant?: 'home' | 'internal';
+}
+
+const {
+  headline,
+  subheadline,
+  badge,
+  cta = 'Fale com a gente no WhatsApp',
+  ctaHref = 'https://wa.me/555128500105',
+  secondaryCta,
+  secondaryCtaHref,
+  variant = 'internal',
+} = Astro.props;
+---
+
+{variant === 'home' ? (
+  <section class="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-32 lg:pt-48 lg:pb-36 bg-[#F8F8F5]">
+    <!-- Decorative gradient blob right side -->
+    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] opacity-[0.07] pointer-events-none" aria-hidden="true">
+      <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#0069b1_0%,transparent_70%)]"></div>
+    </div>
+    <div class="absolute top-[20%] right-[10%] w-[300px] h-[300px] opacity-[0.04] pointer-events-none" aria-hidden="true">
+      <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#009ee2_0%,transparent_65%)]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="lg:flex lg:items-end lg:justify-between">
+        <!-- Left content -->
+        <div class="hero-animate lg:max-w-[55%]">
+          {badge && (
+            <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
+              <span class="text-primary">&#10022;</span>
+              {badge}
+            </span>
+          )}
+
+          <h1 class="hero-animate-item text-text-primary text-[2.5rem] sm:text-[3rem] md:text-[4rem] lg:text-[5.5rem] xl:text-[6rem] font-heading font-bold leading-[100%] tracking-[-0.04em] text-left">
+            {headline}
+          </h1>
+
+          <p class="hero-animate-item mt-6 text-text-secondary leading-[140%] text-lg md:text-xl font-normal max-w-[480px] text-left">
+            {subheadline}
+          </p>
+
+          {(cta || secondaryCta) && (
+            <div class="hero-animate-item mt-8 flex flex-wrap items-center gap-3">
+              {cta && (
+                <a
+                  href={ctaHref}
+                  target={ctaHref.startsWith('http') ? '_blank' : undefined}
+                  rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-2 rounded-full bg-primary text-white px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:opacity-90 hover:scale-[0.98]"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="shrink-0">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  {cta}
+                </a>
+              )}
+              {secondaryCta && secondaryCtaHref && (
+                <a
+                  href={secondaryCtaHref}
+                  class="inline-flex items-center gap-2 rounded-full border border-text-primary/20 text-text-primary px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:border-text-primary/40 hover:scale-[0.98]"
+                >
+                  {secondaryCta}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </a>
+              )}
+            </div>
+          )}
+
+          <!-- Avatar stack + Trusted by -->
+          <div class="hero-animate-item mt-8 flex items-center gap-4">
+            <div class="avatar-stack">
+              <span class="av" style="background:#0069b1">S</span>
+              <span class="av" style="background:#009ee2">M</span>
+              <span class="av" style="background:#312780">C</span>
+              <span class="av" style="background:#4a9e6b">O</span>
+              <span class="av" style="background:#616161; font-size:10px">+276</span>
+            </div>
+            <p class="text-sm text-text-secondary leading-snug">
+              <strong class="font-bold text-text-primary">280+</strong> empresas atendidas em todo o Brasil
+            </p>
+          </div>
+        </div>
+
+        <!-- Case Study Card — desktop: absolute bottom-right; mobile: inline below -->
+        <div class="hero-animate-item mt-12 lg:mt-0 lg:ml-8 lg:mb-0 lg:shrink-0 lg:self-end">
+          <a href="/resultados" class="block w-full lg:w-[300px] rounded-2xl bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-lg p-6 relative cursor-pointer transition-shadow duration-300 hover:shadow-xl">
+            <span class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/60 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-700 uppercase mb-4">
+              Estudo de Caso
+            </span>
+            <p class="text-[14px] font-semibold text-text-primary leading-snug">
+              Como a Sul Doces reduziu 75% da carga tributaria
+            </p>
+            <p class="mt-3 text-primary font-heading font-bold text-2xl tracking-[-0.03em]">
+              -R$60k/mes
+            </p>
+            <p class="text-[12px] text-text-secondary font-normal mt-1">em impostos economizados</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel de clientes — full-width dentro do hero -->
+    <div class="mt-14 md:mt-20">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 flex items-center justify-between mb-8">
+        <span class="text-[13px] font-bold tracking-widest text-text-secondary/60 uppercase">[ 280+ Empresas Atendidas ]</span>
+        <span class="text-[13px] font-semibold tracking-wide text-text-secondary/40">@2019–2026</span>
+      </div>
+      <div class="relative overflow-hidden">
+        <!-- fade edges na cor do fundo do hero -->
+        <div class="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-[#F8F8F5] to-transparent"></div>
+        <div class="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-[#F8F8F5] to-transparent"></div>
+        <div class="animate-scroll-left flex gap-5 w-max">
+          {[
+            'Sul Doces', 'Metalfort', 'Construtora Valle', 'Ótica Premium',
+            'Auto Posto Central', 'Agro Campos', 'Padaria Vitória', 'MedCenter',
+            'Rede Farma', 'Logística Sul', 'Tech Solutions', 'Grupo Floresta',
+            'Sul Doces', 'Metalfort', 'Construtora Valle', 'Ótica Premium',
+            'Auto Posto Central', 'Agro Campos', 'Padaria Vitória', 'MedCenter',
+            'Rede Farma', 'Logística Sul', 'Tech Solutions', 'Grupo Floresta',
+          ].map((name) => (
+            <div class="flex-shrink-0 w-48 h-20 flex items-center justify-center rounded-2xl bg-white border border-border px-6">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-primary/8 flex items-center justify-center shrink-0">
+                  <span class="text-primary font-heading font-bold text-sm">{name.charAt(0)}</span>
+                </div>
+                <span class="text-sm font-semibold text-text-primary/80 whitespace-nowrap">{name}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
+    <div class="absolute inset-0 bg-gradient-to-b from-surface via-[#EEF4FB]/30 to-surface"></div>
+    <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="hero-animate max-w-3xl mx-auto text-center">
+        {badge && (
+          <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
+            <span class="text-primary">&#10022;</span>
+            {badge}
+          </span>
+        )}
+
+        <h1 class="hero-animate-item text-text-primary text-[2rem] sm:text-[2.5rem] md:text-[3rem] font-heading font-bold leading-[105%] tracking-[-0.04em]">
+          {headline}
+        </h1>
+
+        <p class="hero-animate-item mt-6 text-text-secondary leading-[130%] text-lg md:text-xl font-normal max-w-xl mx-auto">
+          {subheadline}
+        </p>
+
+        {(cta || secondaryCta) && (
+          <div class="hero-animate-item mt-10 flex flex-wrap items-center justify-center gap-4">
+            {cta && (
+              <a
+                href={ctaHref}
+                target={ctaHref.startsWith('http') ? '_blank' : undefined}
+                rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center gap-2 rounded-full bg-primary text-white px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:opacity-90 hover:scale-[0.98]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="shrink-0">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                {cta}
+              </a>
+            )}
+            {secondaryCta && secondaryCtaHref && (
+              <a
+                href={secondaryCtaHref}
+                class="inline-flex items-center gap-2 rounded-full border border-text-primary/20 text-text-primary px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:border-text-primary/40 hover:scale-[0.98]"
+              >
+                {secondaryCta}
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .avatar-stack {
+    display: flex;
+    align-items: center;
+  }
+
+  .av {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid #F8F8F5;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: -10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+    font-family: var(--font-body, sans-serif);
+  }
+
+  .av:first-child {
+    margin-left: 0;
+  }
+</style>

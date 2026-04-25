@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaSection from '../components/sections/CtaSection.astro';
+
+const services = {
+  sulDoces: ['Planejamento Tributário', 'Lucro Real', 'Revisão de Regime'],
+  grupoEs: ['Societário', 'Regularização'],
+  construtora: ['Construção Civil', 'INSS'],
+  retorno: ['Atendimento', 'Retenção'],
+};
+---
+
+<BaseLayout
+  title="Resultados | Schuck & Martins Contabilidade"
+  description="Planejamento tributário, regularização e gestão fiscal que geraram economia real pra empresas reais."
+>
+  <Header slot="header" currentPage="/resultados" />
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 bg-[#F8F8F5]">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] opacity-[0.06] rounded-full bg-[radial-gradient(circle,#0069b1_0%,transparent_70%)]"></div>
+    </div>
+    <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="hero-animate">
+        <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
+          <span>&#10022;</span>
+          Cases reais
+        </span>
+        <h1 class="hero-animate-item font-heading font-bold text-text-primary leading-[100%] tracking-[-0.04em] text-[2.5rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] max-w-[780px]">
+          Resultados que aparecem no caixa, não no PowerPoint.
+        </h1>
+        <p class="hero-animate-item mt-6 text-text-secondary text-lg md:text-xl leading-[140%] max-w-[520px]">
+          Planejamento tributário, regularização e gestão fiscal que geraram economia real pra empresas reais.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED CASE: SUL DOCES ──────────────────────────── -->
+  <section class="py-16 md:py-20 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+
+      <article class="rounded-[30px] bg-surface-cream border border-border overflow-hidden shadow-card" data-animate>
+
+        <!-- Metadata strip -->
+        <div class="px-8 md:px-12 py-5 border-b border-border flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-wider text-primary uppercase">
+              Caso Destaque
+            </span>
+            <span class="text-text-secondary text-sm">Indústria Alimentícia</span>
+            <span class="hidden sm:inline text-border">·</span>
+            <span class="text-text-secondary text-sm">Faturamento R$1,5M–R$2M/mês</span>
+            <span class="hidden sm:inline text-border">·</span>
+            <span class="text-text-secondary text-sm">Planejamento Tributário</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {services.sulDoces.map((s) => (
+              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-8 md:p-12">
+          <h2 class="font-heading text-[1.75rem] md:text-[2.25rem] lg:text-[2.75rem] text-text-primary leading-[105%] tracking-[-0.035em] max-w-[680px]">
+            Como a Sul Doces reduziu 75% da carga tributária e economizou R$720 mil por ano.
+          </h2>
+
+          <!-- Metrics -->
+          <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-b border-border py-8">
+            <div>
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">R$60k</p>
+              <p class="mt-2 text-sm text-text-secondary leading-snug">economia mensal em impostos</p>
+            </div>
+            <div>
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">–75%</p>
+              <p class="mt-2 text-sm text-text-secondary leading-snug">de redução na alíquota efetiva</p>
+            </div>
+            <div class="hidden sm:block">
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">8→2%</p>
+              <p class="mt-2 text-sm text-text-secondary leading-snug">alíquota sobre o faturamento</p>
+            </div>
+          </div>
+
+          <!-- Content 3-column -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Contexto</p>
+              <p class="text-text-secondary text-[15px] leading-relaxed">
+                Indústria de alimentos com faturamento entre R$1,5M e R$2M/mês. Operação robusta, folha pesada e tributação nunca revisada desde a abertura.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Solução</p>
+              <p class="text-text-secondary text-[15px] leading-relaxed">
+                Diagnóstico completo da operação. Análise de regime, atividades e benefícios fiscais aplicáveis. Reestruturação do planejamento tributário de ponta a ponta.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-border">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Resultado</p>
+              <p class="text-text-primary font-semibold text-[15px] leading-relaxed">
+                Alíquota caiu de 8% para 2% sobre o faturamento. Mais de R$60 mil de economia mensal — R$720 mil por ano voltando pro caixa da empresa.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="mt-10">
+            <a
+              href="https://wa.me/555128500105?text=Quero%20saber%20quanto%20minha%20empresa%20pode%20economizar%20como%20a%20Sul%20Doces"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-primary text-white px-7 py-3 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 hover:opacity-90 hover:scale-[0.98]"
+            >
+              Quero um diagnóstico como esse
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── CASES GRID ─────────────────────────────────────────── -->
+  <section class="pb-24 md:pb-32 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Case: Grupo ES -->
+        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="100">
+          <div class="flex flex-wrap gap-2 mb-6">
+            {services.grupoEs.map((s) => (
+              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+            ))}
+          </div>
+          <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
+            Regularização completa de grupo econômico com múltiplas empresas interligadas.
+          </h3>
+          <p class="mt-4 text-text-secondary text-[14px] leading-relaxed flex-1">
+            Grupo no Espírito Santo com pendências cadastrais, inconsistências entre empresas e risco fiscal crescente. Mapeamento completo da estrutura societária e plano de regularização com cronograma definido.
+          </p>
+          <div class="mt-7 pt-5 border-t border-border">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Resultado</p>
+            <p class="text-text-primary font-semibold text-[14px] leading-snug">
+              Grupo regularizado e reorganizado — sem surpresas fiscais no processo.
+            </p>
+          </div>
+        </article>
+
+        <!-- Case: Construtora -->
+        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="200">
+          <div class="flex flex-wrap gap-2 mb-6">
+            {services.construtora.map((s) => (
+              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+            ))}
+          </div>
+          <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
+            Redução de INSS em obras com compensações que a empresa não sabia que tinha direito.
+          </h3>
+          <p class="mt-4 text-text-secondary text-[14px] leading-relaxed flex-1">
+            Construtora com obras ativas apurando INSS sem considerar deduções e compensações possíveis. Revisão obra por obra e reestruturação do cálculo conforme a legislação vigente.
+          </p>
+          <div class="mt-7 pt-5 border-t border-border">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Resultado</p>
+            <p class="text-text-primary font-semibold text-[14px] leading-snug">
+              Custo previdenciário compatível com o porte e tipo de obra executada.
+            </p>
+          </div>
+        </article>
+
+        <!-- Case: O cliente que voltou -->
+        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="300">
+          <div class="flex flex-wrap gap-2 mb-6">
+            {services.retorno.map((s) => (
+              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+            ))}
+          </div>
+          <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
+            O cliente que trocou por preço menor — e descobriu o que estava perdendo.
+          </h3>
+          <p class="mt-4 text-text-secondary text-[14px] leading-relaxed flex-1">
+            Após migrar para um concorrente mais barato, respostas demoravam e reuniões deixaram de acontecer. O acompanhamento proativo que existia na Schuck & Martins simplesmente sumiu.
+          </p>
+          <div class="mt-7 pt-5 border-t border-border">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Resultado</p>
+            <p class="text-text-primary font-semibold text-[14px] leading-snug italic">
+              "Preço mais baixo não significa contabilidade melhor. Significa que algo foi cortado — e o que cortam é o atendimento."
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    headline="Sua empresa pode estar pagando mais imposto do que deveria"
+    subheadline="A gente analisa sua situação tributária e mostra onde dá pra melhorar. Sem compromisso."
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>
