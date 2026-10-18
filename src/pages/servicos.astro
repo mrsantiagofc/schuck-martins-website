@@ -4,319 +4,131 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/sections/Hero.astro';
 import CtaSection from '../components/sections/CtaSection.astro';
-
-interface ServiceCard {
-  id: string;
-  title: string;
-  cardText: string;
-}
-
-interface ServiceIncluded {
-  items: string[];
-  label?: string;
-}
-
-interface ServiceAudience {
-  items: string[];
-}
-
-interface ServiceDetail {
-  id: string;
-  title: string;
-  paragraphs: string[];
-  included: ServiceIncluded;
-  audience?: ServiceAudience;
-}
-
-const cards: ServiceCard[] = [
-  {
-    id: 'contabilidade-mensal',
-    title: 'Contabilidade Mensal para Empresas',
-    cardText: 'Impostos, escrituracao, folha de pagamento e obrigacoes fiscais num servico so. A equipe acompanha a operacao todo mes e avisa antes de qualquer prazo vencer. Simples Nacional, Lucro Presumido e Lucro Real.',
-  },
-  {
-    id: 'societario',
-    title: 'Societario, Abertura e Movimentacoes',
-    cardText: 'Da abertura do CNPJ ate a baixa. Contrato social, entrada e saida de socios, mudanca de endereco, alvaras, inscricoes e regularizacao. Cada etapa conduzida sem voce precisar correr atras de orgao publico.',
-  },
-  {
-    id: 'ir-pessoa-fisica',
-    title: 'Declaracoes de IR e Pessoa Fisica',
-    cardText: 'IRPF, malha fina, produtor rural, ganho de capital e carne-leao. Analise completa de bens, rendimentos e deducoes pra voce declarar certo e pagar o minimo possivel dentro da lei.',
-  },
-  {
-    id: 'consultoria-tributaria',
-    title: 'Planejamento e Consultoria Tributaria',
-    cardText: 'Revisao da carga tributaria, comparativo entre regimes e recuperacao de impostos pagos a mais. Pra empresas que cresceram e precisam de analise tecnica antes de tomar decisao fiscal.',
-  },
-  {
-    id: 'gestao-empresarial',
-    title: 'Organizacao Financeira e Gestao Empresarial',
-    cardText: 'Fluxo de caixa, analise de resultados, indicadores de gestao e diagnostico empresarial. Pra quem fatura mas nao sabe quanto sobra de lucro no fim do mes.',
-  },
-];
-
-const details: ServiceDetail[] = [
-  {
-    id: 'contabilidade-mensal',
-    title: 'Contabilidade Mensal para Empresas',
-    paragraphs: [
-      'O servico principal da Schuck & Martins. Reune tudo que uma empresa precisa do escritorio contabil num contrato mensal: apuracao de impostos, escrituracao contabil e fiscal, entrega de declaracoes, folha de pagamento, pro-labore, emissao de guias e relatorios contabeis.',
-      'Mas a diferenca nao esta na lista de entregas. Qualquer escritorio apura imposto e entrega SPED. A diferenca esta no acompanhamento. A equipe monitora prazos e avisa voce antes do vencimento. Analisa os numeros todo mes e sinaliza quando algo muda na sua operacao. Orienta sobre emissao de nota fiscal, enquadramento e obrigacoes acessorias sem voce precisar perguntar.',
-      'Funciona pra Simples Nacional, Lucro Presumido e Lucro Real. Cada regime tem suas particularidades e a equipe conhece as tres modalidades a fundo.',
-    ],
-    included: {
-      label: 'O que esta incluido',
-      items: [
-        'Apuracao de impostos e emissao de guias',
-        'Escrituracao contabil e fiscal',
-        'Obrigacoes acessorias (SPED, EFD-Reinf, DCTF e demais)',
-        'Folha de pagamento e pro-labore',
-        'Relatorios contabeis mensais',
-        'Orientacao sobre nota fiscal e enquadramento',
-        'Acompanhamento de prazos e calendario fiscal',
-        'Suporte tecnico com a equipe pelo WhatsApp',
-      ],
-    },
-  },
-  {
-    id: 'societario',
-    title: 'Societario, Abertura e Movimentacoes Empresariais',
-    paragraphs: [
-      'Tudo que envolve a vida juridica da empresa. Desde abrir o CNPJ e elaborar o contrato social ate alteracoes ao longo do caminho: incluir ou retirar socio, mudar endereco, adicionar atividade, ajustar capital social.',
-      'A Schuck & Martins cuida de cada registro nos orgaos competentes. Receita Federal, Junta Comercial, prefeitura, estado. Voce nao precisa entender qual formulario preencher nem qual orgao procurar. A equipe conduz o processo do inicio ao protocolo final.',
-      'Tambem atende quem precisa regularizar situacao pendente: CNPJ com restricao, inscricao vencida, alvara em atraso. E quem esta saindo do MEI pra virar empresa: a transicao e feita com planejamento, sem perder beneficio nem criar passivo.',
-    ],
-    included: {
-      label: 'O que esta incluido',
-      items: [
-        'Abertura de CNPJ e elaboracao de contrato social',
-        'Entrada e saida de socios',
-        'Mudanca de endereco e inclusao de atividades',
-        'Alteracao de capital social',
-        'Regularizacao de CNPJ, inscricao municipal e estadual',
-        'Obtencao de alvaras e licencas',
-        'Baixa e encerramento de empresa',
-        'Transformacao de MEI para empresa',
-        'Ajustes junto a Receita Federal, Estado, Municipio e Junta Comercial',
-      ],
-    },
-  },
-  {
-    id: 'ir-pessoa-fisica',
-    title: 'Declaracoes de IR e Servicos para Pessoa Fisica',
-    paragraphs: [
-      'Vai alem de preencher a declaracao de IRPF. A equipe analisa a situacao completa: rendimentos, bens, dividas, dependentes e despesas dedutiveis. O objetivo e declarar com precisao e pagar o menor imposto possivel dentro da legislacao.',
-      'Se voce caiu na malha fina, a Schuck & Martins identifica o motivo, prepara a retificacao e acompanha ate a regularizacao. Se voce e produtor rural, tem livro-caixa rural, ganho de capital ou carne-leao pra apurar, a equipe trata cada caso com a especificidade que exige.',
-      'Tambem resolve pendencias de CPF e orienta sobre como organizar a vida fiscal pra evitar problemas nos anos seguintes.',
-    ],
-    included: {
-      label: 'O que esta incluido',
-      items: [
-        'Declaracao de IRPF completa',
-        'Retificacao de declaracoes anteriores',
-        'Regularizacao de malha fina',
-        'Apuracao de carne-leao e ganho de capital',
-        'Livro-caixa de produtor rural',
-        'Levantamento de bens, direitos e dividas',
-        'Regularizacao de CPF',
-        'Analise de rendimentos, dependentes e deducoes',
-      ],
-    },
-    audience: {
-      items: [
-        'Empresarios e socios de empresa',
-        'Produtores rurais',
-        'Autonomos e profissionais liberais',
-        'Investidores com rendimentos de aluguel, acoes ou fundos',
-      ],
-    },
-  },
-  {
-    id: 'consultoria-tributaria',
-    title: 'Planejamento, Revisao e Consultoria Tributaria',
-    paragraphs: [
-      'Servico pra quem quer entender se esta pagando o imposto certo, no regime certo, e se nao tem dinheiro pra recuperar.',
-      'A equipe faz revisao completa da carga tributaria da empresa. Compara os tres regimes (Simples Nacional, Lucro Presumido e Lucro Real), analisa creditos e beneficios fiscais aplicaveis e identifica impostos pagos a mais que podem ser recuperados.',
-      'Tambem revisa a classificacao de produtos e servicos: NCM, CFOP e CST. Erros nessas classificacoes geram imposto a mais ou risco de autuacao. A equipe verifica cada item e corrige o que estiver incorreto.',
-      'A Sul Doces, por exemplo, pagava 8% de imposto sobre o faturamento. Depois da revisao tributaria feita pela Schuck & Martins, caiu pra 2%. Mais de R$60 mil de economia por mes.',
-    ],
-    included: {
-      label: 'O que esta incluido',
-      items: [
-        'Revisao de carga tributaria atual',
-        'Comparativo de regimes (Simples, Presumido, Real)',
-        'Analise de creditos e beneficios fiscais',
-        'Recuperacao de impostos pagos indevidamente',
-        'Revisao de NCM, CFOP e CST',
-        'Analise de ICMS, PIS, COFINS, ISS, IPI e ICMS-ST',
-      ],
-    },
-    audience: {
-      items: [
-        'Empresas que cresceram e nao revisaram o regime tributario',
-        'Operacoes que mudaram (novo produto, novo estado, novo volume de notas)',
-        'Empresas com grande volume de notas fiscais',
-        'Quem quer analise tecnica antes de tomar decisao fiscal',
-      ],
-    },
-  },
-  {
-    id: 'gestao-empresarial',
-    title: 'Organizacao Financeira e Gestao Empresarial',
-    paragraphs: [
-      'Muita empresa fatura bem e nao sabe quanto sobra. A contabilidade entrega balancete, mas ninguem traduz aquilo em decisao de gestao.',
-      'Esse servico preenche essa lacuna. A equipe monta o fluxo de caixa, analisa o resultado mensal e apresenta indicadores que mostram onde a empresa ganha, onde perde e onde pode ajustar.',
-      'Contas a pagar e a receber ficam organizadas. Custos e despesas separados por categoria. O empresario passa a tomar decisao com numero na mao, nao com achismo.',
-      'Funciona como um diagnostico continuo: todo mes a equipe revisa os indicadores e aponta o que mudou. Se o lucro caiu, voce sabe em qual area. Se a despesa subiu, sabe por que.',
-    ],
-    included: {
-      label: 'O que esta incluido',
-      items: [
-        'Fluxo de caixa estruturado',
-        'Analise de resultado mensal (DRE gerencial)',
-        'Contas a pagar e a receber organizadas',
-        'Separacao de custos e despesas por categoria',
-        'Indicadores de gestao financeira',
-        'Diagnostico empresarial periodico',
-        'Relatorios gerenciais com linguagem clara',
-      ],
-    },
-    audience: {
-      items: [
-        'Empresas que crescem mas nao tem clareza sobre lucro e caixa',
-        'Quem quer tomar decisao baseada em numero, nao em intuicao',
-        'Empresas sem equipe financeira interna',
-      ],
-    },
-  },
-];
+import { servicos, iconPaths } from '../data/servicos';
 ---
 
 <BaseLayout
-  title="Servicos | Schuck & Martins Contabilidade"
-  description="Contabilidade mensal, tributario, societario, pessoa fisica e gestao financeira. Cada servico montado em cima da sua operacao, nao de um pacote generico."
+  title="Serviços | Schuck & Martins Contabilidade"
+  description="Contabilidade mensal, tributário, societário, pessoa física e gestão financeira. Cada serviço montado em cima da sua operação, não de um pacote genérico."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://schuckemartins.com.br/' },
+      { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://schuckemartins.com.br/servicos/' },
+    ],
+  }}
 >
   <Header slot="header" currentPage="/servicos" />
 
   <Hero
     variant="internal"
-    badge="Nossos servicos"
-    headline="Servicos contabeis pra quem quer mais do que guia no prazo"
-    subheadline="Contabilidade mensal, tributario, societario, pessoa fisica e gestao financeira. Cada servico montado em cima da sua operacao, nao de um pacote generico."
+    badge="Nossos serviços"
+    headline="Serviços contábeis pra quem quer mais do que guia no prazo"
+    subheadline="Contabilidade mensal, tributário, societário, pessoa física e gestão financeira. Cada serviço montado em cima da sua operação, não de um pacote genérico."
     cta=""
   />
 
-  <!-- Cards de servico -->
-  <section class="py-20 md:py-28 bg-surface-cream">
+  <!-- Intro com keywords -->
+  <section class="pt-12 pb-2 bg-surface">
     <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px]">
-        {cards.map((card, i) => (
-          <a
-            href={`#${card.id}`}
-            class="p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora group"
-            data-animate
-            data-delay={`${i * 100}`}
-          >
-            <h2 class="font-heading text-lg text-text-primary group-hover:text-primary transition-colors duration-300">
-              {card.title}
-            </h2>
-            <p class="mt-4 text-text-secondary text-[15px] leading-relaxed font-normal">{card.cardText}</p>
-            <span class="inline-flex items-center gap-1 mt-5 text-primary text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              Ver detalhes
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-              </svg>
-            </span>
-          </a>
-        ))}
+      <div class="max-w-3xl" data-animate>
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">
+          Contabilidade completa para empresas em Lajeado e em todo o Brasil.
+        </h2>
+        <p class="mt-4 text-text-secondary text-base leading-relaxed font-normal max-w-2xl">
+          Simples Nacional, Lucro Presumido e Lucro Real. Da abertura do CNPJ ao planejamento tributário, cada serviço é montado em cima da sua operação, não de um pacote padrão com o nome trocado.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Secoes detalhadas -->
-  {details.map((service, index) => (
-    <section
-      id={service.id}
-      class:list={[
-        'py-20 md:py-28 scroll-mt-28',
-        index % 2 === 0 ? 'bg-surface' : 'bg-surface-cream',
-      ]}
-    >
-      <div class="mx-auto max-w-[800px] px-5 md:px-8 lg:px-16" data-animate>
-        <h2 class="font-heading text-2xl md:text-3xl text-text-primary tracking-[-0.04em]">
-          {service.title}
-        </h2>
-
-        <div class="mt-8 space-y-4 text-text-secondary leading-relaxed font-normal">
-          {service.paragraphs.map((p) => (
-            <p>{p}</p>
-          ))}
-        </div>
-
-        {service.audience && (
-          <div class="mt-10">
-            <h3 class="font-heading text-lg text-text-primary">Pra quem serve</h3>
-            <ul class="mt-4 space-y-2">
-              {service.audience.items.map((item) => (
-                <li class="flex items-start gap-3 text-text-secondary font-normal">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-0.5 shrink-0">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div class="mt-10">
-          <h3 class="font-heading text-lg text-text-primary">{service.included.label}</h3>
-          <ul class="mt-4 space-y-2">
-            {service.included.items.map((item) => (
-              <li class="flex items-start gap-3 text-text-secondary font-normal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary mt-0.5 shrink-0">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  ))}
-
-  <!-- Destaque carro-chefe -->
-  <section class="py-28 md:py-36 bg-surface-dark text-white">
+  <!-- Cards de serviço — bento 3+2 -->
+  <section class="py-10 md:py-16 bg-surface">
     <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
-      <div class="max-w-3xl mx-auto" data-animate>
-        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-4 py-2 text-xs font-bold tracking-wider text-white/80 uppercase mb-8 ring-1 ring-white/20">
-          <span>&#10022;</span>
-          Carro-chefe
-        </span>
-        <h2 class="font-heading text-[1.75rem] md:text-[2.5rem] font-bold text-white leading-[105%] tracking-[-0.04em]">
-          Contabilidade mensal para comercio: nosso carro-chefe
-        </h2>
-        <div class="mt-8 space-y-4 text-lg text-white/60 leading-relaxed font-normal">
-          <p>
-            O comercio e o segmento onde a Schuck & Martins tem mais experiencia acumulada. Oticas, postos de combustivel, mercados, lojas de vestuario — a equipe conhece as particularidades fiscais de cada operacao.
-          </p>
-          <p>
-            Nao e contabilidade de prateleira. A equipe acompanha seu faturamento, analisa os impostos apurados e busca reducoes ativas. Voce recebe um grupo de WhatsApp com acesso direto ao time responsavel. Duvida sobre nota fiscal, enquadramento, obrigacao acessoria — a resposta chega no mesmo dia.
-          </p>
-          <p class="text-primary font-semibold">
-            Primeiro mes sem fidelidade. Se nao fizer sentido, voce sai sem burocracia.
-          </p>
-        </div>
+      <div class="grid grid-cols-12 gap-5">
+        {servicos.map((s, i) => {
+          const colClass = i < 3 ? 'col-span-12 md:col-span-4' : 'col-span-12 md:col-span-6';
+          return (
+            <a
+              href={`/servicos/${s.slug}`}
+              class={`servico-card group relative flex flex-col p-7 md:p-9 rounded-[28px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-400 ease-kora overflow-hidden ${colClass}`}
+              data-animate
+              data-delay={`${i * 80}`}
+            >
+              <!-- Header: ícone + número -->
+              <div class="flex items-center justify-between mb-6">
+                <span class="servico-icon flex items-center justify-center h-12 w-12 rounded-2xl bg-primary text-white transition-all duration-500 ease-kora">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[s.iconKey]} />
+                </span>
+                <span class="text-text-secondary/50 text-xs font-bold tracking-[0.15em] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+
+              <!-- Título (font-size controlado) -->
+              <h3 class="font-heading font-bold text-text-primary leading-[1.15] tracking-[-0.025em]" style="font-size: clamp(1.35rem, 2vw, 1.75rem);">
+                {s.title}
+              </h3>
+
+              <!-- Descrição -->
+              <p class="mt-4 text-text-secondary text-[15px] leading-relaxed font-normal flex-1">
+                {s.cardText}
+              </p>
+
+              <!-- Botão "Saiba mais" — aparece em hover -->
+              <span class="servico-cta mt-6 inline-flex items-center gap-2 self-start rounded-full bg-primary text-white px-5 py-2.5 text-sm font-semibold tracking-[-0.015em]">
+                Saiba mais
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
 
   <CtaSection
     headline="Precisa de contabilidade que acompanhe o ritmo da sua empresa?"
-    subheadline="Conta sua operacao. A gente monta uma proposta sob medida."
+    subheadline="Conta sua operação. A gente monta uma proposta sob medida."
   />
 
   <Footer slot="footer" />
 </BaseLayout>
+
+<style>
+  /* Card de serviço — Saiba mais aparece no hover */
+  .servico-card .servico-cta {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .servico-card:hover .servico-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .servico-card .servico-icon {
+    transform-origin: center;
+  }
+  .servico-card:hover .servico-icon {
+    transform: scale(1.08) rotate(-4deg);
+    background-color: #009ee2;
+    box-shadow: 0 10px 24px -6px rgba(0, 105, 177, 0.45), 0 0 0 5px rgba(0, 105, 177, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .servico-card .servico-cta {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .servico-card .servico-icon {
+      transition: none;
+    }
+    .servico-card:hover .servico-icon {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BadgeWithAnimatedBorder from '../../components/BadgeWithAnimatedBorder.astro';
+import CtaSection from '../../components/sections/CtaSection.astro';
+import ArrowMotif from '../../components/ui/ArrowMotif.astro';
+import { servicos, iconPaths } from '../../data/servicos';
+
+export function getStaticPaths() {
+  return servicos.map((s) => ({
+    params: { slug: s.slug },
+    props: { servico: s },
+  }));
+}
+
+const { servico } = Astro.props;
+---
+
+<BaseLayout
+  title={`${servico.shortTitle} em Lajeado/RS | Schuck & Martins`}
+  description={servico.metaDescription}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: servico.title,
+      description: servico.heroSubtitle,
+      url: `https://schuckemartins.com.br/servicos/${servico.slug}`,
+      provider: {
+        '@type': 'AccountingService',
+        '@id': 'https://schuckemartins.com.br/#business',
+        name: 'Schuck & Martins Contabilidade',
+      },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://schuckemartins.com.br' },
+        { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://schuckemartins.com.br/servicos' },
+        { '@type': 'ListItem', position: 3, name: servico.shortTitle, item: `https://schuckemartins.com.br/servicos/${servico.slug}` },
+      ],
+    },
+  ]}
+>
+  <Header slot="header" currentPage="/servicos" />
+
+  <!-- Hero do serviço -->
+  <section class="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24 bg-surface">
+    <!-- Decorative blobs -->
+    <div class="absolute -top-40 -right-40 w-[600px] h-[600px] opacity-[0.06] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <!-- Breadcrumb -->
+      <nav class="mb-8 text-sm" aria-label="Você está aqui">
+        <a href="/servicos" class="text-text-secondary hover:text-primary transition-colors">Serviços</a>
+        <span class="text-text-secondary mx-2">/</span>
+        <span class="text-text-primary font-semibold">{servico.shortTitle}</span>
+      </nav>
+
+      <div class="hero-animate max-w-3xl">
+        <div class="hero-animate-item mb-8">
+          <BadgeWithAnimatedBorder text={servico.shortTitle} color="#676668" icon="✦" />
+        </div>
+
+        <h1 class="hero-animate-item font-heading font-bold text-text-primary leading-[100%] tracking-[-0.04em]" style="font-size: clamp(2.25rem, 5vw, 4.5rem);">
+          {servico.title}
+        </h1>
+
+        <p class="hero-animate-item mt-6 text-text-secondary leading-[140%] text-lg md:text-xl font-normal max-w-2xl">
+          {servico.heroSubtitle}
+        </p>
+
+        <div class="hero-animate-item mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={`https://wa.me/555128500105?text=${encodeURIComponent(`Olá! Vim pelo site e quero saber mais sobre ${servico.shortTitle}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta-primary inline-flex items-center gap-2 rounded-full bg-primary text-white px-6 py-3 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:opacity-95 hover:scale-[0.98] relative overflow-hidden"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="shrink-0 relative z-10">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span class="relative z-10">Fale com a gente no WhatsApp</span>
+          </a>
+          <a
+            href="/servicos"
+            class="inline-flex items-center gap-2 rounded-full border border-text-primary/20 text-text-primary px-6 py-3 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:border-text-primary/40"
+          >
+            <ArrowMotif size={14} direction="left" class="text-current" />
+            Voltar para serviços
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo: parágrafos + included + audience -->
+  <section class="py-20 md:py-28 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16">
+
+        <!-- Parágrafos -->
+        <div class="space-y-6 text-text-secondary leading-relaxed text-base md:text-lg font-normal" data-animate>
+          {servico.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <!-- Sidebar: included + audience -->
+        <aside class="space-y-6" data-animate data-delay="100">
+          <div class="rounded-[24px] bg-surface-cream border border-black/[0.05] p-7 md:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="flex items-center justify-center h-10 w-10 rounded-xl bg-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <h3 class="font-heading font-bold text-text-primary" style="font-size: 1.15rem;">{servico.included.label}</h3>
+            </div>
+            <ul class="space-y-3">
+              {servico.included.items.map((item) => (
+                <li class="flex items-start gap-3 text-text-secondary text-[15px] leading-relaxed">
+                  <ArrowMotif size={14} direction="right" class="text-primary mt-1 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  {servico.audience && (
+    <!-- Pra quem serve -->
+    <section class="py-20 md:py-28 bg-surface-cream relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-[500px] h-[500px] opacity-[0.04] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+        <!-- Header da section -->
+        <div class="mb-12 md:mb-16 max-w-2xl" data-animate>
+          <span class="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.06] px-4 py-2 text-[11px] font-bold tracking-wider uppercase mb-6" style="color: #676668;">
+            <span>&#10022;</span>
+            {servico.audience.label}
+          </span>
+          <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">
+            Esse serviço foi feito pra você?
+          </h2>
+          <p class="mt-4 text-text-secondary text-base md:text-lg max-w-xl leading-relaxed font-normal">
+            Se você se encaixa em algum dos perfis abaixo, faz sentido conversar com a gente.
+          </p>
+        </div>
+
+        <!-- Grid de personas -->
+        <div class="grid grid-cols-12 gap-4 md:gap-5">
+          {servico.audience.items.map((item, i) => {
+            const personaIcons = [
+              '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+              '<path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/>',
+              '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+              '<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+              '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+            ];
+            const iconSvg = personaIcons[i % personaIcons.length];
+            const total = servico.audience!.items.length;
+
+            let colClass = 'col-span-12 md:col-span-6';
+            if (total === 5) {
+              colClass = i < 3 ? 'col-span-12 sm:col-span-6 md:col-span-4' : 'col-span-12 sm:col-span-6 md:col-span-6';
+            } else if (total === 4) {
+              colClass = 'col-span-12 sm:col-span-6 md:col-span-3';
+            } else if (total === 3) {
+              colClass = 'col-span-12 sm:col-span-6 md:col-span-4';
+            } else if (total === 2) {
+              colClass = 'col-span-12 md:col-span-6';
+            }
+
+            return (
+              <article
+                class={`persona-card group relative p-7 rounded-[24px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover transition-all duration-400 ease-kora hover:-translate-y-1 ${colClass}`}
+                data-animate
+                data-delay={`${i * 80}`}
+              >
+                <span class="persona-icon inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-primary text-white mb-5 transition-all duration-500 ease-kora">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={iconSvg} />
+                </span>
+                <p class="font-heading font-bold text-text-primary leading-[1.25] tracking-[-0.02em]" style="font-size: 1.05rem;">
+                  {item}
+                </p>
+                <span class="block mt-5 text-[10px] font-bold tracking-[0.15em] uppercase tabular-nums" style="color: #676668;">
+                  Perfil {String(i + 1).padStart(2, '0')}
+                </span>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <style>
+        .persona-card .persona-icon {
+          transform-origin: center;
+        }
+        .persona-card:hover .persona-icon {
+          transform: scale(1.1) rotate(-5deg);
+          background-color: #009ee2;
+          box-shadow: 0 10px 24px -6px rgba(0, 105, 177, 0.45), 0 0 0 5px rgba(0, 105, 177, 0.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .persona-card .persona-icon { transition: none; }
+          .persona-card:hover .persona-icon { transform: none; }
+        }
+      </style>
+    </section>
+  )}
+
+  {servico.relatedArticle && (
+    <!-- Leia também (link pro artigo do blog) -->
+    <section class="py-16 md:py-20 bg-surface">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+        <div class="mb-8 max-w-2xl" data-animate>
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary/[0.07] px-4 py-2 text-[11px] font-bold tracking-wider uppercase text-primary mb-5">
+            Leia também
+          </span>
+          <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.6rem, 3vw, 2.25rem);">
+            Antes de decidir, entenda o assunto
+          </h2>
+        </div>
+        <a
+          href={servico.relatedArticle.href}
+          class="group flex flex-col md:flex-row md:items-center gap-5 md:gap-8 p-7 md:p-8 rounded-[24px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover transition-all duration-300 ease-kora hover:-translate-y-1"
+          data-animate
+        >
+          <div class="flex-1">
+            <span class="inline-flex items-center gap-2 rounded-full bg-surface-cream px-3.5 py-1.5 text-[11px] font-bold tracking-wider uppercase mb-4" style="color: #676668;">Artigo do blog</span>
+            <h3 class="font-heading font-bold text-text-primary leading-[1.2] tracking-[-0.02em] group-hover:text-primary transition-colors duration-300" style="font-size: 1.3rem;">
+              {servico.relatedArticle.title}
+            </h3>
+            <p class="mt-3 text-text-secondary text-[15px] leading-relaxed font-normal max-w-2xl">
+              {servico.relatedArticle.description}
+            </p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+            Ler artigo
+            <ArrowMotif size={14} direction="right" class="text-current" />
+          </span>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- Outros serviços -->
+  <section class="py-16 md:py-24 bg-surface-cream">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="mb-10 md:mb-12 max-w-2xl" data-animate>
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.75rem, 3vw, 2.5rem);">
+          Outros serviços
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {servicos.filter((s) => s.slug !== servico.slug).map((other) => (
+          <a
+            href={`/servicos/${other.slug}`}
+            class="group block p-6 rounded-[24px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover transition-all duration-300 ease-kora hover:-translate-y-1"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <span class="flex items-center justify-center h-9 w-9 rounded-lg bg-primary/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[other.iconKey]} />
+              </span>
+              <ArrowMotif size={14} direction="right" class="text-text-secondary/40 group-hover:text-primary transition-colors duration-300" />
+            </div>
+            <h3 class="font-heading font-bold text-text-primary leading-tight tracking-[-0.02em]" style="font-size: 1.1rem;">{other.shortTitle}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    headline={`Quer mais detalhes sobre ${servico.shortTitle.toLowerCase()}?`}
+    subheadline="Conta sua operação no WhatsApp. A gente avalia se faz sentido pra você e monta uma proposta."
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>

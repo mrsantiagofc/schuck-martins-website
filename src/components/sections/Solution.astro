@@ -1,4 +1,6 @@
 ---
+import ArrowMotif from '../ui/ArrowMotif.astro';
+
 interface Diferencial {
   title: string;
   description: string;
@@ -21,30 +23,96 @@ const icons: Record<string, string> = {
 };
 ---
 
-<section class="py-28 md:py-36 bg-surface-cream">
-  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
-    <div class="text-center" data-animate>
-      {badge && (
-        <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
-          <span>&#10022;</span>
-          {badge}
-        </span>
-      )}
-      <h2 class="text-text-primary">
-        {sectionTitle}
-      </h2>
-    </div>
+<section class="bg-surface-cream relative overflow-hidden">
+  <!-- Gradient mesh -->
+  <div class="absolute -top-40 -right-40 w-[600px] h-[600px] opacity-[0.05] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+  <div class="absolute -bottom-32 -left-32 w-[400px] h-[400px] opacity-[0.04] pointer-events-none rounded-full" style="background: radial-gradient(circle, #009ee2 0%, transparent 70%);" aria-hidden="true"></div>
+  <!-- ArrowMotif decoration -->
+  <div class="absolute bottom-8 right-8 opacity-[0.05] pointer-events-none" aria-hidden="true">
+    <ArrowMotif size={120} direction="right" class="text-primary" />
+  </div>
 
-    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-[30px]">
-      {diferenciais.map((dif, i) => (
-        <div class="p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora" data-animate data-delay={`${i * 100}`}>
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0069b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[dif.icon] || icons['chart']} />
+  <!-- Mobile: layout normal -->
+  <div class="md:hidden py-28">
+    <div class="mx-auto max-w-[1400px] px-5">
+      <div class="text-center mb-12">
+        {badge && (
+          <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
+            <span>&#10022;</span>
+            {badge}
+          </span>
+        )}
+        <h2 class="text-text-primary">{sectionTitle}</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-5">
+        {diferenciais.map((dif) => (
+          <div class="solution-card group p-8 rounded-[30px] bg-white border border-border shadow-card">
+            <div class="solution-icon flex h-12 w-12 items-center justify-center rounded-2xl bg-primary">
+              <svg class="solution-icon-svg" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[dif.icon] || icons['chart']} />
+            </div>
+            <h3 class="mt-6 font-heading text-xl text-text-primary">{dif.title}</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{dif.description}</p>
           </div>
-          <h3 class="mt-6 font-heading text-xl text-text-primary">{dif.title}</h3>
-          <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{dif.description}</p>
-        </div>
-      ))}
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .solution-icon {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .solution-icon-svg {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .solution-card:hover .solution-icon {
+      transform: scale(1.12) rotate(-4deg);
+      background-color: #009ee2;
+      box-shadow: 0 10px 28px -6px rgba(0, 105, 177, 0.55), 0 0 0 6px rgba(0, 105, 177, 0.08);
+    }
+    .solution-card:hover .solution-icon-svg {
+      transform: rotate(8deg) scale(1.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .solution-icon, .solution-icon-svg { transition: none; }
+      .solution-card:hover .solution-icon,
+      .solution-card:hover .solution-icon-svg { transform: none; }
+    }
+  </style>
+
+  <!-- Desktop: headline + cards (sem sticky) -->
+  <div class="hidden md:block py-28">
+    <div class="mx-auto max-w-[1400px] px-8 lg:px-16">
+      <div class="text-center mb-16" data-animate>
+        {badge && (
+          <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
+            <span>&#10022;</span>
+            {badge}
+          </span>
+        )}
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(2.5rem, 4.5vw, 4.5rem);">
+          {sectionTitle}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-[30px]">
+        {diferenciais.map((dif, i) => (
+          <div
+            class="solution-card group p-8 md:p-10 rounded-[30px] bg-white border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora"
+            data-animate
+            data-delay={`${i * 100}`}
+          >
+            <div class="solution-icon flex h-12 w-12 items-center justify-center rounded-2xl bg-primary">
+              <svg class="solution-icon-svg" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[dif.icon] || icons['chart']} />
+            </div>
+            <h3 class="mt-6 font-heading text-xl text-text-primary">{dif.title}</h3>
+            <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{dif.description}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+

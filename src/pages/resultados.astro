@@ -3,18 +3,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CtaSection from '../components/sections/CtaSection.astro';
+import BadgeWithAnimatedBorder from '../components/BadgeWithAnimatedBorder.astro';
 
 const services = {
-  sulDoces: ['Planejamento Tributário', 'Lucro Real', 'Revisão de Regime'],
-  grupoEs: ['Societário', 'Regularização'],
-  construtora: ['Construção Civil', 'INSS'],
-  retorno: ['Atendimento', 'Retenção'],
+  sulDoces: [
+    { label: 'Planejamento Tributário', href: '/servicos/consultoria-tributaria' },
+    { label: 'Lucro Real', href: '/servicos/contabilidade-mensal' },
+    { label: 'Revisão de Regime', href: '/servicos/consultoria-tributaria' },
+  ],
+  grupoEs: [
+    { label: 'Societário', href: '/servicos/societario' },
+    { label: 'Regularização', href: '/servicos/societario' },
+  ],
+  construtora: [
+    { label: 'Construção Civil', href: '/servicos/consultoria-tributaria' },
+    { label: 'INSS', href: '/servicos/contabilidade-mensal' },
+  ],
+  retorno: [
+    { label: 'Atendimento', href: '/servicos/contabilidade-mensal' },
+    { label: 'Retenção', href: '/servicos/contabilidade-mensal' },
+  ],
 };
 ---
 
 <BaseLayout
   title="Resultados | Schuck & Martins Contabilidade"
-  description="Planejamento tributário, regularização e gestão fiscal que geraram economia real pra empresas reais."
+  description="Resultados reais de planejamento tributário e gestão fiscal em Lajeado/RS. Mais de R$700 mil por ano economizados em impostos. Veja os números reais."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://schuckemartins.com.br/' },
+      { '@type': 'ListItem', position: 2, name: 'Resultados', item: 'https://schuckemartins.com.br/resultados/' },
+    ],
+  }}
 >
   <Header slot="header" currentPage="/resultados" />
 
@@ -25,10 +47,9 @@ const services = {
     </div>
     <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
       <div class="hero-animate">
-        <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
-          <span>&#10022;</span>
-          Cases reais
-        </span>
+        <div class="hero-animate-item mb-8">
+          <BadgeWithAnimatedBorder text="Cases reais" color="#676668" icon="✦" />
+        </div>
         <h1 class="hero-animate-item font-heading font-bold text-text-primary leading-[100%] tracking-[-0.04em] text-[2.5rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] max-w-[780px]">
           Resultados que aparecem no caixa, não no PowerPoint.
         </h1>
@@ -43,7 +64,7 @@ const services = {
   <section class="py-16 md:py-20 bg-surface">
     <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
 
-      <article class="rounded-[30px] bg-surface-cream border border-border overflow-hidden shadow-card" data-animate>
+      <article class="rounded-[30px] bg-white border border-black/[0.06] overflow-hidden shadow-card" data-animate>
 
         <!-- Metadata strip -->
         <div class="px-8 md:px-12 py-5 border-b border-border flex flex-wrap items-center justify-between gap-4">
@@ -51,17 +72,15 @@ const services = {
             <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-wider text-primary uppercase">
               Caso Destaque
             </span>
-            <span class="text-text-secondary text-sm">Indústria Alimentícia</span>
-            <span class="hidden sm:inline text-border">·</span>
-            <span class="text-text-secondary text-sm">Faturamento R$1,5M–R$2M/mês</span>
+            <span class="text-text-secondary text-sm">Sul Doces</span>
             <span class="hidden sm:inline text-border">·</span>
             <span class="text-text-secondary text-sm">Planejamento Tributário</span>
           </div>
           <div class="flex flex-wrap gap-2">
             {services.sulDoces.map((s) => (
-              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">
-                {s}
-              </span>
+              <a href={s.href} class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary hover:border-primary/40 hover:text-primary transition-colors duration-200">
+                {s.label}
+              </a>
             ))}
           </div>
         </div>
@@ -69,21 +88,27 @@ const services = {
         <!-- Body -->
         <div class="p-8 md:p-12">
           <h2 class="font-heading text-[1.75rem] md:text-[2.25rem] lg:text-[2.75rem] text-text-primary leading-[105%] tracking-[-0.035em] max-w-[680px]">
-            Como a Sul Doces reduziu 75% da carga tributária e economizou R$720 mil por ano.
+            Como a Sul Doces reduziu 75% da carga tributária e economizou mais de R$700 mil por ano.
           </h2>
 
           <!-- Metrics -->
           <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-b border-border py-8">
             <div>
-              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">R$60k</p>
-              <p class="mt-2 text-sm text-text-secondary leading-snug">economia mensal em impostos</p>
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">
+                <span class="countup-metric" data-countup="true" data-countup-target="700" data-countup-duration="1800" data-countup-prefix="R$" data-countup-suffix="k">R$0k</span>
+              </p>
+              <p class="mt-2 text-sm text-text-secondary leading-snug">economia anual em impostos</p>
             </div>
             <div>
-              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">–75%</p>
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">
+                <span class="countup-metric" data-countup="true" data-countup-target="75" data-countup-duration="1800" data-countup-prefix="-" data-countup-suffix="%">-0%</span>
+              </p>
               <p class="mt-2 text-sm text-text-secondary leading-snug">de redução na alíquota efetiva</p>
             </div>
             <div class="hidden sm:block">
-              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">8→2%</p>
+              <p class="font-heading text-[3.5rem] md:text-[5rem] text-text-primary font-bold leading-none tracking-[-0.04em]">
+                <span class="countup-compound" data-countup-from="8" data-countup-to="2" data-countup-duration="1800">8→2%</span>
+              </p>
               <p class="mt-2 text-sm text-text-secondary leading-snug">alíquota sobre o faturamento</p>
             </div>
           </div>
@@ -93,7 +118,7 @@ const services = {
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Contexto</p>
               <p class="text-text-secondary text-[15px] leading-relaxed">
-                Indústria de alimentos com faturamento entre R$1,5M e R$2M/mês. Operação robusta, folha pesada e tributação nunca revisada desde a abertura.
+                Operação robusta, com folha pesada e tributação que nunca tinha sido revisada desde a abertura da empresa.
               </p>
             </div>
             <div>
@@ -105,7 +130,7 @@ const services = {
             <div class="bg-white rounded-2xl p-6 border border-border">
               <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-3">Resultado</p>
               <p class="text-text-primary font-semibold text-[15px] leading-relaxed">
-                Alíquota caiu de 8% para 2% sobre o faturamento. Mais de R$60 mil de economia mensal — R$720 mil por ano voltando pro caixa da empresa.
+                Alíquota caiu de 8% para 2% sobre o faturamento. Mais de R$700 mil por ano voltando pro caixa da empresa.
               </p>
             </div>
           </div>
@@ -130,16 +155,50 @@ const services = {
     </div>
   </section>
 
+  <!-- ── PROVA SOCIAL: setores atendidos ──────────────────────── -->
+  <section class="py-20 md:py-28 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="text-center mb-12 md:mb-16" data-animate>
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(2rem, 4vw, 3.5rem);">
+          Os setores que confiam na gente.
+        </h2>
+        <p class="mt-4 text-text-secondary text-base md:text-lg max-w-xl mx-auto leading-relaxed font-normal">
+          De pequenas operações a grupos com múltiplos CNPJs, em Lajeado, no Rio Grande do Sul e em todo o Brasil.
+        </p>
+      </div>
+    </div>
+
+    <!-- Marquee contido — max 5 logos visiveis -->
+    <div class="relative overflow-hidden mx-auto max-w-[1080px] px-5 md:px-8" data-animate data-delay="100">
+      <div class="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-[#F8F8F5] to-transparent"></div>
+      <div class="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-[#F8F8F5] to-transparent"></div>
+      <div class="animate-scroll-left flex gap-4 w-max py-2">
+        {[
+          'Indústria', 'Construção civil', 'Comércio e varejo', 'Saúde',
+          'Agronegócio', 'Serviços', 'Transporte e logística', 'Alimentação',
+          'Tecnologia', 'Profissionais liberais',
+          'Indústria', 'Construção civil', 'Comércio e varejo', 'Saúde',
+          'Agronegócio', 'Serviços', 'Transporte e logística', 'Alimentação',
+          'Tecnologia', 'Profissionais liberais',
+        ].map((name) => (
+          <div class="flex-shrink-0 h-14 flex items-center justify-center rounded-full bg-white border border-border px-7">
+            <span class="text-sm font-semibold text-text-primary/80 whitespace-nowrap">{name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ── CASES GRID ─────────────────────────────────────────── -->
   <section class="pb-24 md:pb-32 bg-surface">
     <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
         <!-- Case: Grupo ES -->
-        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="100">
+        <article class="rounded-[24px] bg-white border border-black/[0.06] shadow-card p-7 flex flex-col card-hover" data-animate data-delay="100">
           <div class="flex flex-wrap gap-2 mb-6">
             {services.grupoEs.map((s) => (
-              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+              <a href={s.href} class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary hover:border-primary/40 hover:text-primary transition-colors duration-200">{s.label}</a>
             ))}
           </div>
           <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
@@ -151,16 +210,16 @@ const services = {
           <div class="mt-7 pt-5 border-t border-border">
             <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Resultado</p>
             <p class="text-text-primary font-semibold text-[14px] leading-snug">
-              Grupo regularizado e reorganizado — sem surpresas fiscais no processo.
+              Grupo regularizado e reorganizado, sem surpresas fiscais no processo.
             </p>
           </div>
         </article>
 
         <!-- Case: Construtora -->
-        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="200">
+        <article class="rounded-[24px] bg-white border border-black/[0.06] shadow-card p-7 flex flex-col card-hover" data-animate data-delay="200">
           <div class="flex flex-wrap gap-2 mb-6">
             {services.construtora.map((s) => (
-              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+              <a href={s.href} class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary hover:border-primary/40 hover:text-primary transition-colors duration-200">{s.label}</a>
             ))}
           </div>
           <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
@@ -178,14 +237,14 @@ const services = {
         </article>
 
         <!-- Case: O cliente que voltou -->
-        <article class="rounded-[24px] bg-surface-cream border border-border p-7 flex flex-col hover:shadow-card-hover transition-shadow duration-300 ease-kora" data-animate data-delay="300">
+        <article class="rounded-[24px] bg-white border border-black/[0.06] shadow-card p-7 flex flex-col card-hover" data-animate data-delay="300">
           <div class="flex flex-wrap gap-2 mb-6">
             {services.retorno.map((s) => (
-              <span class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary">{s}</span>
+              <a href={s.href} class="inline-flex rounded-full bg-white border border-border px-3 py-1 text-[11px] font-semibold text-text-primary hover:border-primary/40 hover:text-primary transition-colors duration-200">{s.label}</a>
             ))}
           </div>
           <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] text-text-primary leading-[118%] tracking-[-0.025em]">
-            O cliente que trocou por preço menor — e descobriu o que estava perdendo.
+            O cliente que trocou por preço menor e descobriu o que estava perdendo.
           </h3>
           <p class="mt-4 text-text-secondary text-[14px] leading-relaxed flex-1">
             Após migrar para um concorrente mais barato, respostas demoravam e reuniões deixaram de acontecer. O acompanhamento proativo que existia na Schuck & Martins simplesmente sumiu.
@@ -193,11 +252,44 @@ const services = {
           <div class="mt-7 pt-5 border-t border-border">
             <p class="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Resultado</p>
             <p class="text-text-primary font-semibold text-[14px] leading-snug italic">
-              "Preço mais baixo não significa contabilidade melhor. Significa que algo foi cortado — e o que cortam é o atendimento."
+              "Preço mais baixo não significa contabilidade melhor. Significa que algo foi cortado, e o que cortam é o atendimento."
             </p>
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVIÇOS RELACIONADOS ─────────────────────────────── -->
+  <section class="py-16 md:py-20 bg-surface-cream">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <div class="mb-10" data-animate>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-text-secondary/60 mb-3">Serviços por trás desses resultados</p>
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.75rem, 3vw, 2.5rem);">
+          Conheça o que entregamos.
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate data-delay="100">
+        {[
+          { title: 'Planejamento Tributário', desc: 'Revisão de regime, comparativo entre modalidades e recuperação de impostos pagos a mais.', href: '/servicos/consultoria-tributaria' },
+          { title: 'Societário e Regularização', desc: 'Abertura, alterações e regularização de CNPJ junto à Receita Federal, Junta Comercial e municípios.', href: '/servicos/societario' },
+          { title: 'Contabilidade Mensal', desc: 'Apuração, obrigações fiscais e folha de pagamento com acompanhamento ativo todo mês.', href: '/servicos/contabilidade-mensal' },
+        ].map((s) => (
+          <a
+            href={s.href}
+            class="group flex flex-col p-6 rounded-[20px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300"
+          >
+            <h3 class="font-heading font-bold text-text-primary text-[1.1rem] leading-tight tracking-[-0.02em] group-hover:text-primary transition-colors duration-200">{s.title}</h3>
+            <p class="mt-3 text-text-secondary text-[14px] leading-relaxed flex-1">{s.desc}</p>
+            <span class="mt-5 text-[12px] font-semibold text-primary flex items-center gap-1.5">
+              Ver serviço
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -208,4 +300,78 @@ const services = {
   />
 
   <Footer slot="footer" />
+
+  <script>
+    function initResultadosCountUp() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const observed = new WeakSet();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          if (observed.has(el)) return;
+          observed.add(el);
+          observer.unobserve(el);
+
+          if (el.classList.contains('countup-metric')) {
+            const target = parseFloat(el.dataset.countupTarget!);
+            const duration = parseInt(el.dataset.countupDuration || '1800', 10);
+            const prefix = el.dataset.countupPrefix || '';
+            const suffix = el.dataset.countupSuffix || '';
+
+            if (prefersReduced) {
+              el.textContent = `${prefix}${Math.floor(target)}${suffix}`;
+              return;
+            }
+
+            const start = performance.now();
+            function update(now: number) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = `${prefix}${Math.floor(eased * target)}${suffix}`;
+              if (progress < 1) requestAnimationFrame(update);
+              else el.textContent = `${prefix}${Math.floor(target)}${suffix}`;
+            }
+            requestAnimationFrame(update);
+          }
+
+          if (el.classList.contains('countup-compound')) {
+            const from = parseInt(el.dataset.countupFrom!, 10);
+            const to = parseInt(el.dataset.countupTo!, 10);
+            const duration = parseInt(el.dataset.countupDuration || '1800', 10);
+
+            if (prefersReduced) {
+              el.textContent = `${from}→${to}%`;
+              return;
+            }
+
+            const start = performance.now();
+            function update(now: number) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const currentFrom = Math.round(from + (from - from) * eased);
+              const currentTo = Math.round(from + (to - from) * eased);
+              el.textContent = `${currentFrom}→${currentTo}%`;
+              if (progress < 1) requestAnimationFrame(update);
+              else el.textContent = `${from}→${to}%`;
+            }
+            requestAnimationFrame(update);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll<HTMLElement>('.countup-metric, .countup-compound').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initResultadosCountUp);
+    } else {
+      initResultadosCountUp();
+    }
+  </script>
 </BaseLayout>

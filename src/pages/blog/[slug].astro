@@ -1,0 +1,290 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CtaSection from '../../components/sections/CtaSection.astro';
+import ArrowMotif from '../../components/ui/ArrowMotif.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const url = `https://schuckemartins.com.br/blog/${post.id}/`;
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+const readingTime = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
+
+const schemas: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.pubDate.toISOString().split('T')[0],
+    ...(post.data.updatedDate
+      ? { dateModified: post.data.updatedDate.toISOString().split('T')[0] }
+      : {}),
+    mainEntityOfPage: url,
+    inLanguage: 'pt-BR',
+    image: 'https://schuckemartins.com.br/og-image-sede.jpg',
+    author: {
+      '@type': 'Organization',
+      name: 'Schuck & Martins Contabilidade',
+      url: 'https://schuckemartins.com.br',
+    },
+    publisher: {
+      '@type': 'AccountingService',
+      '@id': 'https://schuckemartins.com.br/#business',
+      name: 'Schuck & Martins Contabilidade',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://schuckemartins.com.br' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://schuckemartins.com.br/blog' },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+    ],
+  },
+];
+
+if (post.data.faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.data.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${post.data.title} | Schuck & Martins`}
+  description={post.data.description}
+  schema={schemas}
+>
+  <Header slot="header" currentPage="/blog" />
+
+  <!-- Hero do artigo -->
+  <article>
+    <section class="relative overflow-hidden pt-32 pb-12 md:pt-40 md:pb-16 bg-surface">
+      <div class="absolute -top-40 -right-40 w-[600px] h-[600px] opacity-[0.06] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-[840px] px-5 md:px-8">
+        <nav class="mb-8 text-sm" aria-label="Você está aqui">
+          <a href="/blog" class="text-text-secondary hover:text-primary transition-colors">Blog</a>
+          <span class="text-text-secondary mx-2">/</span>
+          <span class="text-text-primary font-semibold">{post.data.category}</span>
+        </nav>
+
+        <div class="hero-animate">
+          <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-primary/[0.07] px-4 py-2 text-[11px] font-bold tracking-wider uppercase text-primary mb-6">
+            {post.data.category}
+          </span>
+
+          <h1 class="hero-animate-item hero-lcp font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.9rem, 4vw, 3.25rem);">
+            {post.data.title}
+          </h1>
+
+          <p class="hero-animate-item mt-6 text-text-secondary leading-[145%] text-lg md:text-xl font-normal">
+            {post.data.description}
+          </p>
+
+          <div class="hero-animate-item mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-text-secondary font-normal">
+            <span>Por <strong class="font-semibold text-text-primary">Schuck &amp; Martins Contabilidade</strong> · CRC RS-100082</span>
+            <span aria-hidden="true" class="hidden sm:inline text-text-secondary/40">|</span>
+            <span>{formatDate(post.data.pubDate)} · {readingTime} min de leitura</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corpo -->
+    <section class="pb-16 md:pb-20 bg-surface">
+      <div class="mx-auto max-w-[840px] px-5 md:px-8">
+        <div class="article-body" data-animate>
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    {post.data.faq.length > 0 && (
+      <section class="pb-16 md:pb-24 bg-surface">
+        <div class="mx-auto max-w-[840px] px-5 md:px-8">
+          <div class="mb-10" data-animate>
+            <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.6rem, 3vw, 2.25rem);">
+              Perguntas frequentes
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            {post.data.faq.map((item, i) => (
+              <details class="faq-item group rounded-[20px] bg-white border border-black/[0.06] shadow-card overflow-hidden" data-animate data-delay={`${i * 60}`}>
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-6 md:p-7">
+                  <h3 class="font-heading font-bold text-text-primary leading-snug tracking-[-0.02em]" style="font-size: 1.05rem;">
+                    {item.question}
+                  </h3>
+                  <span class="faq-chevron shrink-0 flex items-center justify-center h-8 w-8 rounded-full bg-primary/[0.07] text-primary transition-transform duration-300 ease-kora">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div class="px-6 md:px-7 pb-6 md:pb-7 -mt-1">
+                  <p class="text-text-secondary leading-relaxed text-[15px] md:text-base font-normal">{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {post.data.ctaService && (
+      <section class="pb-20 md:pb-28 bg-surface">
+        <div class="mx-auto max-w-[840px] px-5 md:px-8">
+          <div class="rounded-[28px] bg-surface-cream border border-black/[0.05] p-8 md:p-10" data-animate>
+            <h2 class="font-heading font-bold text-text-primary leading-[110%] tracking-[-0.03em]" style="font-size: clamp(1.4rem, 2.5vw, 1.9rem);">
+              {post.data.ctaService.headline ?? 'Quer essa análise feita com os números da sua empresa?'}
+            </h2>
+            <p class="mt-4 text-text-secondary leading-relaxed text-base font-normal max-w-xl">
+              {post.data.ctaService.text ?? `Conheça o serviço de ${post.data.ctaService.label} da Schuck & Martins e veja a comparação em reais, não em tese.`}
+            </p>
+            <a
+              href={post.data.ctaService.href}
+              class="mt-7 inline-flex items-center gap-2 rounded-full bg-primary text-white px-6 py-3 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:opacity-95 hover:scale-[0.98]"
+            >
+              Conhecer {post.data.ctaService.label}
+              <ArrowMotif size={14} direction="right" class="text-current" />
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+
+  <CtaSection
+    headline="Sua empresa está no regime certo?"
+    subheadline="Conta sua operação no WhatsApp. A gente projeta os três cenários e mostra a diferença em reais."
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style is:global>
+  .article-body {
+    font-weight: 400;
+  }
+  .article-body > * + * {
+    margin-top: 1.25rem;
+  }
+  .article-body p {
+    color: var(--color-text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .article-body h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    margin-top: 3rem;
+  }
+  .article-body h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: 1.25rem;
+    margin-top: 2.25rem;
+  }
+  .article-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  .article-body a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 105, 177, 0.3);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.3s;
+  }
+  .article-body a:hover {
+    text-decoration-color: var(--color-primary);
+  }
+  .article-body ul,
+  .article-body ol {
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--color-text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .article-body ul {
+    list-style: disc;
+  }
+  .article-body ol {
+    list-style: decimal;
+  }
+  .article-body ul li::marker,
+  .article-body ol li::marker {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  .article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04));
+    margin-top: 1.75rem;
+  }
+  .article-body table thead th {
+    background: var(--color-navy);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    letter-spacing: -0.01em;
+  }
+  .article-body table tbody td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--color-text-secondary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .article-body table tbody td:first-child {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  @media (max-width: 767px) {
+    .article-body table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+---
+<div id="consent-banner" role="dialog" aria-label="Aviso de cookies">
+  <p>Este site usa cookies para analytics e personalização de anúncios, conforme a LGPD. Saiba mais na <a href="/politica-de-privacidade" style="color: inherit; text-decoration: underline;">Política de Privacidade</a>.</p>
+  <div class="consent-actions">
+    <button id="consent-accept">Aceitar</button>
+    <button id="consent-decline">Recusar</button>
+  </div>
+</div>
+
+<style>
+  #consent-banner {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 9998;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 1rem 1.125rem;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 40px -12px rgba(0,0,0,0.18);
+    font-size: 0.78rem;
+    color: #616161;
+    line-height: 1.55;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  @media (max-width: 767px) {
+    #consent-banner {
+      bottom: 1rem;
+      left: 1rem;
+      right: 5.5rem;
+      max-width: none;
+    }
+  }
+
+  #consent-banner.hidden {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .consent-actions button {
+    flex: 1;
+    padding: 0.42rem 0;
+    border-radius: 9999px;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .consent-actions button:hover {
+    opacity: 0.85;
+  }
+
+  #consent-accept {
+    background: #0069b1;
+    color: #fff;
+  }
+
+  #consent-decline {
+    background: rgba(0, 0, 0, 0.05);
+    color: #616161;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var banner = document.getElementById('consent-banner');
+    var status = localStorage.getItem('consent_status');
+
+    function gtag() { window.dataLayer.push(arguments); }
+
+    if (status) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    document.getElementById('consent-accept').addEventListener('click', function () {
+      localStorage.setItem('consent_status', 'granted');
+      window.dataLayer = window.dataLayer || [];
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+      });
+      banner.classList.add('hidden');
+    });
+
+    document.getElementById('consent-decline').addEventListener('click', function () {
+      localStorage.setItem('consent_status', 'denied');
+      window.dataLayer = window.dataLayer || [];
+      gtag('consent', 'update', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+      banner.classList.add('hidden');
+    });
+  })();
+</script>

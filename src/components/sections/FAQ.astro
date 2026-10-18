@@ -1,0 +1,171 @@
+---
+const items = [
+  {
+    question: 'Qual a diferença entre Simples Nacional, Lucro Presumido e Lucro Real?',
+    answer: 'Cada regime tem regras de cálculo e alíquotas diferentes. O Simples concentra todos os impostos numa guia só e é mais simples de administrar, mas não é sempre o mais barato. O Lucro Presumido presume uma margem de lucro para calcular IR e CSLL. O Lucro Real apura o imposto sobre o lucro real da empresa, mais complexo, mas pode ser muito vantajoso para quem tem margem menor ou custos dedutíveis altos. A escolha certa depende do faturamento, da atividade e da estrutura da empresa.',
+  },
+  {
+    question: 'Vocês atendem empresas fora do Rio Grande do Sul?',
+    answer: 'Sim. A contabilidade é digital: declarações, obrigações fiscais e comunicação acontecem online. Temos clientes em todo o Brasil. O atendimento é o mesmo: grupo de WhatsApp, reuniões por vídeo e acesso direto à equipe responsável.',
+  },
+  {
+    question: 'Quanto tempo leva para abrir um CNPJ?',
+    answer: 'Depende da atividade e do município. Em média, de 3 a 10 dias úteis para empresas simples. Atividades reguladas (saúde, alimentos, serviços específicos) podem exigir licenças adicionais que alongam o prazo. A Schuck & Martins conduz todo o processo. Você só assina.',
+  },
+  {
+    question: 'Como funciona o grupo de WhatsApp que vocês mencionam?',
+    answer: 'Cada cliente tem um grupo com a equipe responsável pela conta. Dúvida respondida no mesmo dia. Sem atendente genérico, sem chatbot: você fala diretamente com quem conhece sua operação e pode tomar decisão na hora.',
+  },
+  {
+    question: 'Posso migrar de outra contabilidade sem perder meu histórico?',
+    answer: 'Sim. A migração é processo padrão: transferência de arquivos, histórico de obrigações e documentos. A gente faz o protocolo de recebimento, confere tudo e assume o mês seguinte sem interrupção. O cliente não precisa se envolver com a parte burocrática.',
+  },
+];
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+})} />
+
+<section class="py-24 md:py-32 bg-surface-cream relative overflow-hidden">
+  <div class="absolute -top-32 -left-40 w-[500px] h-[500px] opacity-[0.04] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+  <div class="absolute -bottom-40 -right-32 w-[400px] h-[400px] opacity-[0.06] pointer-events-none rounded-full" style="background: radial-gradient(circle, #009ee2 0%, transparent 70%);" aria-hidden="true"></div>
+  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-16 lg:gap-24 items-start">
+
+      <!-- Left: header -->
+      <div class="lg:sticky lg:top-28" data-animate>
+        <h2 class="font-heading font-bold text-text-primary text-[2rem] md:text-[2.75rem] leading-[105%] tracking-[-0.04em]">
+          Perguntas que os clientes fazem antes de contratar.
+        </h2>
+        <p class="mt-6 text-text-secondary text-base font-normal leading-relaxed">
+          Não encontrou o que procurava? Fale com a gente diretamente.
+        </p>
+        <a
+          href="https://wa.me/555128500105?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline"
+        >
+          Perguntar no WhatsApp
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Right: accordion -->
+      <div class="space-y-3" data-animate data-delay="100">
+        {items.map((item, i) => (
+          <div class="faq-item rounded-[18px] bg-white border border-black/[0.06] shadow-card overflow-hidden">
+            <button
+              class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-5 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-answer-${i}`}
+            >
+              <span class="font-semibold text-text-primary text-[15px] leading-snug">{item.question}</span>
+              <span class="faq-chevron shrink-0 flex h-7 w-7 items-center justify-center rounded-full bg-surface-cream border border-border">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+            <div
+              id={`faq-answer-${i}`}
+              class="faq-answer"
+            >
+              <div class="faq-answer-inner">
+                <p class="px-7 pb-6 text-text-secondary text-[15px] font-normal leading-relaxed">{item.answer}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-chevron {
+    transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .faq-trigger[aria-expanded="true"] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .faq-answer.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-answer-inner {
+    overflow: hidden;
+  }
+
+  .faq-answer-inner > p {
+    opacity: 0;
+    transition: opacity 250ms ease 100ms;
+  }
+
+  .faq-answer.is-open .faq-answer-inner > p {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-chevron {
+      transition: none;
+    }
+    .faq-answer {
+      transition: none;
+    }
+    .faq-answer-inner > p {
+      transition: none;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item') as HTMLElement;
+      const answer = item.querySelector<HTMLElement>('.faq-answer')!;
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      // Close all others
+      document.querySelectorAll<HTMLElement>('.faq-item').forEach((other) => {
+        if (other !== item) {
+          const otherTrigger = other.querySelector<HTMLElement>('.faq-trigger')!;
+          const otherAnswer = other.querySelector<HTMLElement>('.faq-answer')!;
+          otherTrigger.setAttribute('aria-expanded', 'false');
+          otherAnswer.classList.remove('is-open');
+        }
+      });
+
+      if (isOpen) {
+        trigger.setAttribute('aria-expanded', 'false');
+        answer.classList.remove('is-open');
+      } else {
+        trigger.setAttribute('aria-expanded', 'true');
+        answer.classList.add('is-open');
+      }
+    });
+  });
+</script>

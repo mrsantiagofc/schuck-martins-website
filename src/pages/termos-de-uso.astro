@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Termos de Uso | Schuck & Martins Contabilidade"
+  description="Termos de uso do site da Schuck & Martins Contabilidade: condições de navegação, propriedade intelectual, natureza informativa do conteúdo e foro aplicável."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://schuckemartins.com.br' },
+      { '@type': 'ListItem', position: 2, name: 'Termos de Uso', item: 'https://schuckemartins.com.br/termos-de-uso' },
+    ],
+  }}
+>
+  <Header slot="header" />
+
+  <section class="relative overflow-hidden pt-32 pb-10 md:pt-40 md:pb-14 bg-surface">
+    <div class="relative mx-auto max-w-[840px] px-5 md:px-8">
+      <h1 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.9rem, 4vw, 3rem);">
+        Termos de Uso
+      </h1>
+      <p class="mt-5 text-text-secondary leading-relaxed text-base md:text-lg font-normal">
+        Última atualização: 3 de agosto de 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28 bg-surface">
+    <div class="mx-auto max-w-[840px] px-5 md:px-8">
+      <div class="legal-body">
+
+        <p>Estes Termos de Uso regulam a navegação no site schuckemartins.com.br, mantido pela <strong>Schuck &amp; Martins Contabilidade</strong> (CRC RS-100082), com sede na Av. Sete de Setembro, 277, Sala 102, Florestal, Lajeado/RS, CEP 95900-718. Ao acessar o site, você concorda com as condições descritas abaixo.</p>
+
+        <h2>1. Objeto do site</h2>
+        <p>O site tem caráter institucional: apresenta os serviços da Schuck &amp; Martins, publica conteúdo informativo sobre contabilidade e tributação no blog e disponibiliza canais de contato. O site não realiza vendas diretas, cadastros de usuário ou transações financeiras.</p>
+
+        <h2>2. Natureza informativa do conteúdo</h2>
+        <p>Os artigos, guias e demais materiais publicados no site, incluindo o blog, têm finalidade exclusivamente informativa e educacional. Eles refletem a legislação e as práticas vigentes na data de publicação, que podem mudar.</p>
+        <p>Esse conteúdo não constitui consultoria contábil, fiscal ou jurídica individualizada. Decisões como escolha de regime tributário, abertura de empresa ou reorganização societária dependem da análise do caso concreto por profissional habilitado. Antes de tomar qualquer decisão com base no conteúdo do site, consulte um contador.</p>
+
+        <h2>3. Propriedade intelectual</h2>
+        <p>A marca Schuck &amp; Martins, o logotipo, os textos, as imagens, o layout e os demais elementos do site são protegidos pela legislação de propriedade intelectual e pertencem à Schuck &amp; Martins Contabilidade ou a seus licenciadores. É permitido compartilhar links das páginas e citar trechos com indicação da fonte. É vedada a reprodução integral de conteúdo pra fins comerciais sem autorização prévia.</p>
+
+        <h2>4. Uso adequado</h2>
+        <p>Ao navegar no site, você se compromete a não realizar ações que possam comprometer sua segurança ou disponibilidade, como tentativas de acesso não autorizado, exploração de vulnerabilidades, coleta automatizada abusiva de dados ou uso do site pra fins ilícitos.</p>
+
+        <h2>5. Links e serviços de terceiros</h2>
+        <p>O site contém links pra serviços de terceiros, como WhatsApp, Instagram, Facebook, LinkedIn e a área do cliente (plataforma externa). Esses serviços possuem termos e políticas próprios, pelos quais a Schuck &amp; Martins não se responsabiliza. Recomendamos a leitura das condições de cada plataforma.</p>
+
+        <h2>6. Disponibilidade</h2>
+        <p>Trabalhamos pra manter o site disponível de forma contínua, mas não garantimos funcionamento ininterrupto. O site pode passar por manutenções, atualizações ou instabilidades alheias ao nosso controle, sem que isso gere direito a indenização.</p>
+
+        <h2>7. Limitação de responsabilidade</h2>
+        <p>A Schuck &amp; Martins não se responsabiliza por decisões tomadas exclusivamente com base no conteúdo informativo do site sem a devida análise profissional individualizada, nem por danos decorrentes de indisponibilidade temporária, uso indevido do site por terceiros ou falhas em serviços de terceiros linkados.</p>
+
+        <h2>8. Privacidade</h2>
+        <p>O tratamento de dados pessoais no site é regido pela nossa <a href="/politica-de-privacidade">Política de Privacidade</a>, que integra estes Termos de Uso.</p>
+
+        <h2>9. Alterações destes termos</h2>
+        <p>Estes termos podem ser atualizados a qualquer momento pra refletir mudanças no site ou na legislação. A versão vigente estará sempre disponível nesta página, com a data da última atualização no topo.</p>
+
+        <h2>10. Legislação aplicável e foro</h2>
+        <p>Estes termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da Comarca de Lajeado/RS pra dirimir eventuais controvérsias, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+
+        <h2>11. Contato</h2>
+        <p>Dúvidas sobre estes termos podem ser encaminhadas pelo telefone e WhatsApp (51) 2850-0105 ou no endereço Av. Sete de Setembro, 277, Sala 102, Florestal, Lajeado/RS, CEP 95900-718.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style is:global>
+  .legal-body > * + * {
+    margin-top: 1.15rem;
+  }
+  .legal-body p,
+  .legal-body li {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .legal-body h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    margin-top: 2.5rem;
+  }
+  .legal-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  .legal-body ul {
+    padding-left: 1.4rem;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .legal-body ul li::marker {
+    color: var(--color-primary);
+  }
+  .legal-body a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

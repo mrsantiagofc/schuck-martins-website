@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import ArrowMotif from '../ui/ArrowMotif.astro';
+import espaco from '../../assets/photos/office-novo/interno2.jpg';
+import salaReuniao from '../../assets/photos/office-novo/interior.jpg';
+import equipe from '../../assets/photos/office-novo/interior-equipe.jpg';
+---
+
+<section class="py-24 md:py-32 relative overflow-hidden" style="background: #0B1B2B;">
+  <!-- Glow sutil -->
+  <div class="absolute -top-32 right-[15%] w-[550px] h-[550px] opacity-[0.10] pointer-events-none rounded-full" style="background: radial-gradient(circle, #009ee2 0%, transparent 70%);" aria-hidden="true"></div>
+  <div class="absolute bottom-0 -left-24 w-[400px] h-[400px] opacity-[0.07] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 70%);" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(340px,1fr)_1.25fr] gap-12 lg:gap-16 items-center">
+
+      <!-- Texto -->
+      <div data-animate>
+        <p class="eyebrow mb-6" style="color: rgba(0, 158, 226, 0.85);">O escritório</p>
+        <h2 class="font-heading font-bold leading-[105%] tracking-[-0.04em]" style="font-size: clamp(2.25rem, 4vw, 3.75rem); color: #ffffff;">
+          Contabilidade de porta aberta.
+        </h2>
+        <p class="mt-6 text-white/70 leading-relaxed text-base md:text-lg font-normal max-w-md">
+          A Schuck & Martins atende o Brasil inteiro de forma digital, mas tem endereço, fachada e uma sala de reunião com café passado. Se você é de Lajeado ou do Vale do Taquari, vem conhecer. Se não é, a equipe aparece no vídeo.
+        </p>
+
+        <div class="mt-8 flex items-center gap-3 text-white/50">
+          <ArrowMotif size={16} direction="right" class="shrink-0 text-[#009ee2]/70" />
+          <p class="text-sm font-semibold">Av. Sete de Setembro, 277 · Sala 102 · Florestal · Lajeado/RS</p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="https://wa.me/555128500105?text=Quero%20marcar%20uma%20visita%20ao%20escrit%C3%B3rio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta-primary-light inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0B1B2B] relative overflow-hidden"
+          >
+            <span class="relative z-10">Marcar uma visita</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="relative z-10 btn-cta-icon">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="/quem-somos" class="inline-flex items-center gap-2 text-white/70 hover:text-white font-semibold text-sm transition-colors duration-300">
+            Conhecer a equipe
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento de fotos -->
+      <div class="grid grid-cols-2 gap-4 auto-rows-[180px] md:auto-rows-[220px]" data-animate data-delay="150">
+        <a href="/quem-somos" class="photo-tile rounded-[22px] row-span-2 block" style="cursor: pointer;">
+          <Image
+            src={espaco}
+            alt="Interior da nova sede da Schuck & Martins com pé-direito duplo e mezanino"
+            widths={[480, 720, 960]}
+            sizes="(max-width: 768px) 50vw, 380px"
+            loading="lazy"
+            quality={78}
+            class="w-full h-full object-cover"
+          />
+          <span class="photo-tile-overlay">
+            <span class="text-white text-[13px] font-semibold">O espaço</span>
+            <span class="text-white/65 text-[11px] font-normal mt-0.5">Pé-direito duplo, porta aberta</span>
+          </span>
+        </a>
+        <a href="/quem-somos" class="photo-tile rounded-[22px] block" style="cursor: pointer;">
+          <Image
+            src={salaReuniao}
+            alt="Sala de reunião da Schuck & Martins com mesa oval de madeira"
+            widths={[480, 720]}
+            sizes="(max-width: 768px) 50vw, 320px"
+            loading="lazy"
+            quality={78}
+            class="w-full h-full object-cover"
+          />
+          <span class="photo-tile-overlay">
+            <span class="text-white text-[13px] font-semibold">Sala de reunião</span>
+            <span class="text-white/65 text-[11px] font-normal mt-0.5">Onde o diagnóstico acontece</span>
+          </span>
+        </a>
+        <a href="/quem-somos" class="photo-tile rounded-[22px] block" style="cursor: pointer;">
+          <Image
+            src={equipe}
+            alt="Equipe da Schuck & Martins trabalhando no escritório"
+            widths={[480, 720]}
+            sizes="(max-width: 768px) 50vw, 320px"
+            loading="lazy"
+            quality={78}
+            class="w-full h-full object-cover"
+          />
+          <span class="photo-tile-overlay">
+            <span class="text-white text-[13px] font-semibold">A equipe</span>
+            <span class="text-white/65 text-[11px] font-normal mt-0.5">Operação no dia a dia</span>
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

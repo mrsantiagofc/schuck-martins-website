@@ -1,0 +1,79 @@
+---
+interface Props {
+  text: string;
+  color?: string;
+  size?: 'sm' | 'md' | 'lg';
+  icon?: string;
+}
+
+const {
+  text,
+  color = '#0069b1',
+  size = 'md',
+  icon = '✦',
+} = Astro.props;
+
+const sizes = {
+  sm: { wrap: 'text-[10px] tracking-[0.12em]', inner: 'px-3 py-1 gap-1.5' },
+  md: { wrap: 'text-xs tracking-[0.12em]',      inner: 'px-4 py-2 gap-2'   },
+  lg: { wrap: 'text-sm tracking-[0.10em]',       inner: 'px-5 py-2.5 gap-2' },
+};
+
+const s = sizes[size];
+---
+
+<span
+  class={`badge-ab inline-flex rounded-full font-bold uppercase ${s.wrap}`}
+  style={`--ab-color: ${color};`}
+>
+  <span class={`badge-ab-inner inline-flex items-center rounded-full ${s.inner}`}>
+    <span aria-hidden="true">{icon}</span>
+    {text}
+  </span>
+</span>
+
+<style>
+  .badge-ab {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5px;
+  }
+
+  /* Quadrado rotacionante centralizado no pill */
+  .badge-ab::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      transparent  0%,
+      transparent  70%,
+      var(--ab-color) 82%,
+      transparent  94%,
+      transparent 100%
+    );
+    animation: ab-spin 3s linear infinite;
+  }
+
+  @keyframes ab-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .badge-ab-inner {
+    position: relative;
+    z-index: 1;
+    background: white;
+    color: var(--ab-color);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-ab::before {
+      animation: none;
+      background: var(--ab-color);
+    }
+  }
+</style>

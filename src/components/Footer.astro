@@ -1,55 +1,66 @@
 ---
-import { Image } from 'astro:assets';
-import logoHorizontal from '../assets/logos/logo-horizontal.png';
-
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-surface-dark text-white">
-  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 py-16">
+<footer class="relative overflow-hidden text-white" style="background: #0B1B2B;">
+  <!-- Glow sutil no navy -->
+  <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.09] pointer-events-none rounded-full" style="background: radial-gradient(circle, #009ee2 0%, transparent 70%);" aria-hidden="true"></div>
+  <div class="absolute -top-20 -right-20 w-[350px] h-[350px] opacity-[0.07] pointer-events-none rounded-full" style="background: radial-gradient(circle, #0069b1 0%, transparent 65%);" aria-hidden="true"></div>
+  <!-- Linha de topo ciano fina -->
+  <div class="absolute top-0 inset-x-0 h-px" style="background: linear-gradient(to right, transparent, rgba(0,158,226,0.4), transparent);" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 py-16">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
-      <!-- Logo e descricao -->
+      <!-- Logo e descrição -->
       <div class="md:col-span-2">
         <div class="mb-4">
-          <Image
-            src={logoHorizontal}
-            alt="Schuck & Martins Contabilidade"
-            width={200}
-            height={50}
-            class="h-10 w-auto brightness-0 invert"
-          />
+          <svg width="212" height="40" viewBox="0 0 212 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-10 w-auto">
+            <rect x="0" y="4" width="3" height="32" rx="1.5" fill="rgba(255,255,255,0.6)"/>
+            <text x="12" y="20" font-family="'Houschka Rounded', sans-serif" font-weight="700" font-size="13" fill="white" letter-spacing="0.5">SCHUCK</text>
+            <text x="67" y="20" font-family="'Houschka Rounded', sans-serif" font-weight="700" font-size="13" fill="rgba(255,255,255,0.7)" letter-spacing="0.5">&amp;</text>
+            <text x="80" y="20" font-family="'Houschka Rounded', sans-serif" font-weight="700" font-size="13" fill="white" letter-spacing="0.5">MARTINS</text>
+            <g transform="translate(142, 8)" stroke="rgba(255,255,255,0.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <polyline points="0,0 5,5 0,10"/>
+              <polyline points="4,0 9,5 4,10"/>
+            </g>
+            <text x="12" y="32" font-family="'Houschka Rounded', sans-serif" font-weight="300" font-size="7" fill="rgba(255,255,255,0.5)" letter-spacing="1.2">CONTABILIDADE E ASSESSORIA EMPRESARIAL</text>
+          </svg>
         </div>
         <p class="text-sm text-white/50 max-w-sm leading-relaxed font-normal">
           Contabilidade proativa para empresas que querem pagar menos imposto,
-          ter mais controle e crescer com seguranca.
+          ter mais controle e crescer com segurança.
         </p>
       </div>
 
       <!-- Links -->
       <div>
-        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white/80">Paginas</h4>
+        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white" style="color: #ffffff;">Páginas</h4>
         <nav class="flex flex-col gap-2.5" aria-label="Links do footer">
-          <a href="/" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Home</a>
-          <a href="/quem-somos" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Quem Somos</a>
-          <a href="/servicos" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Servicos</a>
-          <a href="/resultados" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Resultados</a>
-          <a href="https://onvio.com.br" target="_blank" rel="noopener noreferrer" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">Area do Cliente</a>
+          <a href="/" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Home</a>
+          <a href="/quem-somos" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Quem Somos</a>
+          <a href="/servicos" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Serviços</a>
+          <a href="/resultados" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Resultados</a>
+          <a href="/blog" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Blog</a>
+          <a href="https://onvio.com.br" target="_blank" rel="noopener noreferrer" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">Área do Cliente</a>
         </nav>
       </div>
 
       <!-- Contato -->
       <div>
-        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white/80">Contato</h4>
+        <h4 class="font-heading font-bold text-sm mb-4 uppercase tracking-wider text-white" style="color: #ffffff;">Contato</h4>
         <div class="flex flex-col gap-2.5">
-          <a href="https://wa.me/555128500105" target="_blank" rel="noopener noreferrer" class="text-sm text-white/50 hover:text-white transition-colors duration-300 font-normal">
+          <a href="https://wa.me/555128500105?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="text-sm text-white/70 hover:text-white/90 transition-colors duration-300 font-normal">
             (51) 2850-0105
           </a>
-          <p class="text-sm text-white/50 font-normal">Lajeado/RS</p>
+          <address class="not-italic flex flex-col gap-0.5">
+            <span class="text-sm text-white/70 font-normal">Av. Sete de Setembro, 277 · Sala 102 · Florestal</span>
+            <span class="text-sm text-white/70 font-normal">Lajeado/RS · CEP 95900-718</span>
+          </address>
           <div class="flex gap-4 mt-2">
-            <a href="https://www.instagram.com/schuck.martins/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white/40 hover:text-white transition-colors duration-300">
+            <a href="https://www.instagram.com/schuck.martinscontab/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white/40 hover:text-white transition-colors duration-300">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             </a>
-            <a href="https://www.facebook.com/schuckemartins" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/40 hover:text-white transition-colors duration-300">
+            <a href="https://www.facebook.com/schuck.martins/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/40 hover:text-white transition-colors duration-300">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
             <a href="https://www.linkedin.com/company/schuck-martins/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-white/40 hover:text-white transition-colors duration-300">
@@ -65,9 +76,21 @@ const currentYear = new Date().getFullYear();
       <p class="text-xs text-white/30 font-normal">
         &copy; {currentYear} Schuck & Martins Contabilidade. Todos os direitos reservados.
       </p>
-      <p class="text-xs text-white/30 font-semibold">
-        CRC RS-100082
-      </p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="/termos-de-uso" class="text-xs text-white/30 font-normal hover:text-white/60 transition-colors duration-300">Termos de Uso</a>
+        <a href="/politica-de-privacidade" class="text-xs text-white/30 font-normal hover:text-white/60 transition-colors duration-300">Política de Privacidade</a>
+        <p class="text-xs text-white/30 font-semibold">
+          CRC RS-100082
+        </p>
+        <a
+          href="https://orbigroup.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs text-white/30 font-normal hover:text-white/60 transition-colors duration-300"
+        >
+          Desenvolvido por <span class="font-semibold">Orbi Group</span>
+        </a>
+      </div>
     </div>
   </div>
 </footer>

@@ -1,48 +1,138 @@
 ---
 // src/components/PageTransition.astro
+// 3 setas tripla gigantes atravessam a tela da esquerda pra direita,
+// no sentido do motif do logo. Movimento continuo, sem cortina.
 ---
 
-<div id="page-transition-overlay"></div>
+<div id="page-transition-overlay" aria-hidden="true">
+  <div id="ptn-arrows-wrap" class="ptn-arrows-wrap">
+    <svg
+      class="ptn-arrows-svg"
+      viewBox="0 0 240 100"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+    >
+      <g
+        stroke="#0069b1"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      >
+        <!-- 2 setas com gradiente de opacidade igual ao logo -->
+        <polyline points="40,15 90,50 40,85" opacity="0.5"/>
+        <polyline points="95,15 145,50 95,85" opacity="1"/>
+      </g>
+    </svg>
+  </div>
+</div>
 
 <style>
   #page-transition-overlay {
     position: fixed;
     inset: 0;
-    background: #0069b1;
     z-index: 9999;
     pointer-events: none;
-    /* Escondido abaixo do viewport */
-    transform: translateY(100%);
-    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    overflow: hidden;
+    /* Sem cortina solida — overlay invisivel quando inativo */
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  #page-transition-overlay.ptn-active {
+    opacity: 1;
+  }
+
+  /* Wrapper das setas — gerencia o translateX */
+  .ptn-arrows-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(360px, 60vw, 800px);
+    transform: translate(-50%, -50%) translateX(-130vw);
     will-change: transform;
+  }
+
+  .ptn-arrows-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Glow sutil pra destacar em fundos variados */
+    filter: drop-shadow(0 6px 24px rgba(0, 105, 177, 0.35));
+  }
+
+  /* Backdrop sutil — nao cortina, so leve foco visual */
+  #page-transition-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(248, 248, 245, 0.55) 0%,
+      rgba(248, 248, 245, 0.25) 40%,
+      rgba(248, 248, 245, 0) 75%
+    );
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  #page-transition-overlay.ptn-active::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #page-transition-overlay,
+    #page-transition-overlay::before {
+      transition: opacity 0.2s ease;
+    }
+    .ptn-arrows-wrap {
+      transform: translate(-50%, -50%);
+    }
   }
 </style>
 
 <script>
   const overlay = document.getElementById('page-transition-overlay');
-  if (!overlay) throw new Error('No overlay');
+  const wrap = document.getElementById('ptn-arrows-wrap');
+  if (!overlay || !wrap) throw new Error('No transition elements');
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // --- ENTRADA DA NOVA PAGINA ---
-  // Se veio de uma navegacao, overlay esta "cobrindo" — anima saida para cima
+  // Continua o movimento: setas estao "vindo do centro" e seguem pra direita saindo da tela
   if (sessionStorage.getItem('sm-navigating') === '1') {
     sessionStorage.removeItem('sm-navigating');
-    // Define imediatamente cobrindo (sem transicao)
-    overlay.style.transition = 'none';
-    overlay.style.transform = 'translateY(0%)';
-    // Forca reflow
-    overlay.getBoundingClientRect();
-    // Anima saida: cortina sobe revelando a nova pagina
-    requestAnimationFrame(() => {
+
+    if (reducedMotion) {
+      // Sem animacao
+      overlay.classList.remove('ptn-active');
+    } else {
+      // Estado inicial: setas no centro (continuacao do movimento da pagina anterior)
+      overlay.classList.add('ptn-active');
+      wrap.style.transition = 'none';
+      wrap.style.transform = 'translate(-50%, -50%) translateX(0)';
+      // Forca reflow
+      wrap.getBoundingClientRect();
+
+      // Continua pra direita saindo da tela
       requestAnimationFrame(() => {
-        overlay.style.transition =
-          'transform 0.6s cubic-bezier(0.76, 0, 0.24, 1)';
-        overlay.style.transform = 'translateY(-100%)';
+        requestAnimationFrame(() => {
+          wrap.style.transition = 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)';
+          wrap.style.transform = 'translate(-50%, -50%) translateX(130vw)';
+        });
       });
-    });
+
+      // Esconde overlay apos a animacao
+      setTimeout(() => {
+        overlay.classList.remove('ptn-active');
+      }, 600);
+    }
   }
 
   // --- SAIDA DA PAGINA ATUAL ---
-  // Intercepta cliques em links internos
   document.addEventListener('click', (e) => {
     const link = (e.target as HTMLElement).closest('a');
     if (!link) return;
@@ -50,7 +140,6 @@
     const href = link.getAttribute('href');
     if (!href) return;
 
-    // Ignora externos, ancoras, WhatsApp, tel, mailto
     if (
       !href.startsWith('/') ||
       href.startsWith('//') ||
@@ -60,20 +149,36 @@
     )
       return;
 
-    // Ignora se ja esta na mesma pagina
     if (href === window.location.pathname) return;
 
     e.preventDefault();
 
-    // Anima entrada: cortina sobe da parte inferior cobrindo tudo
-    overlay.style.transition =
-      'transform 0.6s cubic-bezier(0.76, 0, 0.24, 1)';
-    overlay.style.transform = 'translateY(0%)';
+    if (reducedMotion) {
+      sessionStorage.setItem('sm-navigating', '1');
+      window.location.href = href;
+      return;
+    }
 
-    // Navega apos a animacao terminar
+    // Mostra overlay e ativa
+    overlay.classList.add('ptn-active');
+
+    // Estado inicial: setas fora da tela a esquerda
+    wrap.style.transition = 'none';
+    wrap.style.transform = 'translate(-50%, -50%) translateX(-130vw)';
+    wrap.getBoundingClientRect();
+
+    // Anima ate o centro (primeira metade do movimento)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        wrap.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        wrap.style.transform = 'translate(-50%, -50%) translateX(0)';
+      });
+    });
+
+    // Navega quando as setas estao no centro — continuidade vem na nova pagina
     setTimeout(() => {
       sessionStorage.setItem('sm-navigating', '1');
       window.location.href = href;
-    }, 620);
+    }, 460);
   });
 </script>

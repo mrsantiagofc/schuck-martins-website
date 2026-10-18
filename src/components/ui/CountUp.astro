@@ -1,0 +1,104 @@
+---
+interface Props {
+  value: string;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+  class?: string;
+}
+
+const {
+  value,
+  duration = 1800,
+  prefix = '',
+  suffix = '',
+  class: className = '',
+} = Astro.props;
+
+const numericMatch = value.match(/[\d,.]+/);
+const numericValue = numericMatch ? numericMatch[0].replace(/\./g, '').replace(',', '.') : '';
+const isCountable = numericValue !== '' && !isNaN(Number(numericValue));
+const parsedNumber = isCountable ? Number(numericValue) : 0;
+const isDecimal = parsedNumber % 1 !== 0;
+
+const displayValue = `${prefix}${value}${suffix}`;
+---
+
+<span
+  class:list={['countup-value', className]}
+  data-countup={isCountable ? 'true' : undefined}
+  data-countup-target={isCountable ? String(parsedNumber) : undefined}
+  data-countup-duration={isCountable ? String(duration) : undefined}
+  data-countup-prefix={prefix || undefined}
+  data-countup-suffix={suffix || undefined}
+  data-countup-decimal={isDecimal ? 'true' : undefined}
+  data-countup-original={value}
+>
+  {isCountable ? `${prefix}0${suffix}` : displayValue}
+</span>
+
+<script>
+  function initCountUp() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const elements = document.querySelectorAll<HTMLElement>('[data-countup="true"]');
+    if (!elements.length) return;
+
+    const observed = new WeakSet();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        if (observed.has(el)) return;
+        observed.add(el);
+        observer.unobserve(el);
+
+        const target = parseFloat(el.dataset.countupTarget!);
+        const duration = parseInt(el.dataset.countupDuration || '1800', 10);
+        const prefix = el.dataset.countupPrefix || '';
+        const suffix = el.dataset.countupSuffix || '';
+        const isDecimal = el.dataset.countupDecimal === 'true';
+
+        if (prefersReduced) {
+          el.textContent = `${prefix}${formatNumber(target, isDecimal)}${suffix}`;
+          return;
+        }
+
+        const start = performance.now();
+
+        function update(now: number) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+          const current = eased * target;
+
+          el.textContent = `${prefix}${formatNumber(current, isDecimal)}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = `${prefix}${formatNumber(target, isDecimal)}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(update);
+      });
+    }, { threshold: 0.5 });
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  function formatNumber(n: number, isDecimal: boolean): string {
+    if (isDecimal) {
+      return n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+    return Math.floor(n).toLocaleString('pt-BR');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCountUp);
+  } else {
+    initCountUp();
+  }
+</script>

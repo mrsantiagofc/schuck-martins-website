@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/manrope";
 
 @font-face {
   font-family: "Nexa";
@@ -13,6 +12,30 @@
   font-family: "Nexa";
   src: url("/fonts/nexa-400.woff2") format("woff2");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Houschka Rounded";
+  src: url("/fonts/houschka-rounded-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Houschka Rounded";
+  src: url("/fonts/houschka-rounded-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Houschka Rounded";
+  src: url("/fonts/houschka-rounded-700.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -32,7 +55,9 @@
   --color-text-muted: #3d3d3d;
   --color-bg: #F8F8F5;
   --color-bg-card: #F5F5EC;
-  --color-bg-dark: #1a1a2e;
+  --color-bg-dark: #0B1B2B;
+  --color-navy: #0B1B2B;
+  --color-navy-soft: #10263A;
   --color-border: rgba(227, 227, 227, 0.45);
   --color-border-light: rgba(230, 230, 230, 0.6);
   --color-white-50: rgba(255, 255, 255, 0.5);
@@ -41,7 +66,7 @@
 
   /* Tipografia */
   --font-display: 'Nexa', sans-serif;
-  --font-body: 'Manrope Variable', sans-serif;
+  --font-body: 'Houschka Rounded', sans-serif;
   --font-size-base: 16px;
   --line-height-tight: 1.05;
   --line-height-normal: 1.3;
@@ -69,13 +94,9 @@
   --radius-2xl: 40px;
   --radius-full: 9999px;
 
-  /* Sombras — Kora */
-  --shadow-card: rgba(0, 0, 0, 0.1) 0px 2px 4px 0px,
-                 rgba(0, 0, 0, 0.05) 0px 1px 0px 0px,
-                 rgba(255, 255, 255, 0.15) 0px 0px 0px 1px;
-  --shadow-card-hover: rgba(0, 0, 0, 0.15) 0px 8px 24px 0px,
-                       rgba(0, 0, 0, 0.05) 0px 1px 0px 0px,
-                       rgba(255, 255, 255, 0.15) 0px 0px 0px 1px;
+  /* Sombras — Resend 2-layer */
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -8px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 2px 4px rgba(0,0,0,0.06), 0 16px 40px -12px rgba(0,0,0,0.14);
   --shadow-light: 0px 0px 0px 1px rgba(255, 255, 255, 0.5);
 
   /* Transicoes — Kora */
@@ -96,7 +117,9 @@
   --color-accent: #312780;
   --color-surface: #F8F8F5;
   --color-surface-cream: #F5F5EC;
-  --color-surface-dark: #1a1a2e;
+  --color-surface-dark: #0B1B2B;
+  --color-navy: #0B1B2B;
+  --color-navy-soft: #10263A;
   --color-text-primary: #292929;
   --color-text-secondary: #616161;
   --color-border: rgba(227, 227, 227, 0.45);
@@ -106,16 +129,12 @@
 
 @theme {
   --font-heading: "Nexa", system-ui, sans-serif;
-  --font-body: "Manrope Variable", system-ui, sans-serif;
+  --font-body: "Houschka Rounded", system-ui, sans-serif;
 }
 
 @theme {
-  --shadow-card: rgba(0, 0, 0, 0.1) 0px 2px 4px 0px,
-    rgba(0, 0, 0, 0.05) 0px 1px 0px 0px,
-    rgba(255, 255, 255, 0.15) 0px 0px 0px 1px;
-  --shadow-card-hover: rgba(0, 0, 0, 0.15) 0px 8px 24px 0px,
-    rgba(0, 0, 0, 0.05) 0px 1px 0px 0px,
-    rgba(255, 255, 255, 0.15) 0px 0px 0px 1px;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -8px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 2px 4px rgba(0,0,0,0.06), 0 16px 40px -12px rgba(0,0,0,0.14);
 }
 
 @theme {
@@ -176,15 +195,15 @@ h3 {
    ─────────────────────────────────────────────── */
 
 [data-animate] {
-  opacity: 0.001;
-  transform: translateY(10px) scale(0.9);
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 [data-animate].is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 /* Variantes de delay para stagger */
@@ -200,6 +219,84 @@ h3 {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   CTA Primary — multi-layer hover (Resend style)
+   ─────────────────────────────────────────────── */
+
+.btn-cta-primary {
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-primary-dark, #005a96);
+  transform: translateX(-101%);
+  transition: transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1;
+}
+
+.btn-cta-primary:hover::before {
+  transform: translateX(0);
+}
+
+.btn-cta-primary:hover {
+  box-shadow: 0 4px 16px -4px rgba(0, 105, 177, 0.35);
+}
+
+.btn-cta-primary:hover .btn-cta-icon {
+  transform: translateX(2px);
+}
+
+.btn-cta-icon {
+  transition: transform 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Light variant (white bg on dark CTA section) */
+.btn-cta-primary-light {
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-cta-primary-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f0f0f0;
+  transform: translateX(-101%);
+  transition: transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1;
+}
+
+.btn-cta-primary-light:hover::before {
+  transform: translateX(0);
+}
+
+.btn-cta-primary-light:hover {
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cta-primary-light:hover .btn-cta-icon {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta-primary::before,
+  .btn-cta-primary-light::before {
+    transition: none;
+    transform: none;
+    display: none;
+  }
+  .btn-cta-primary:hover,
+  .btn-cta-primary-light:hover {
+    opacity: 0.9;
   }
 }
 
@@ -307,48 +404,55 @@ input:focus, textarea:focus, select:focus {
   animation: fadeInUp 0.5s ease 0.5s forwards;
 }
 
-/* Hero animate — Kora-style: blur + translateY stagger */
+/* Hero animate — entrada on-load, nao gated por JS.
+   O hero fica sempre acima da dobra: rodar a entrada via CSS no load (em vez de
+   esperar o IntersectionObserver adicionar .is-visible) tira ~1,8s do LCP mobile
+   (o gap FCP 2,1s -> LCP 3,9s era exatamente esse delay de JS). */
 @keyframes heroItemIn {
   from {
     opacity: 0;
-    filter: blur(4px);
     transform: translateY(12px);
   }
   to {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0);
   }
 }
 
+/* Elemento LCP (H1): entra so por transform, pintado em opacity 1 desde o 1o frame
+   pra nao adiar o Largest Contentful Paint (fade de opacity no LCP segura a metrica). */
+@keyframes heroLcpIn {
+  from { transform: translateY(14px); }
+  to   { transform: translateY(0); }
+}
+
 .hero-animate .hero-animate-item {
   opacity: 0;
-  filter: blur(4px);
   transform: translateY(12px);
+  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
-.hero-animate.is-visible .hero-animate-item:nth-child(1) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.08s forwards;
+.hero-animate .hero-animate-item:nth-child(1) { animation-delay: 0.06s; }
+.hero-animate .hero-animate-item:nth-child(2) { animation-delay: 0.14s; }
+.hero-animate .hero-animate-item:nth-child(3) { animation-delay: 0.24s; }
+.hero-animate .hero-animate-item:nth-child(4) { animation-delay: 0.34s; }
+.hero-animate .hero-animate-item:nth-child(5) { animation-delay: 0.44s; }
+.hero-animate .hero-animate-item:nth-child(6) { animation-delay: 0.54s; }
+
+.hero-animate .hero-animate-item.hero-lcp {
+  opacity: 1;
+  filter: none;
+  animation-name: heroLcpIn;
+  animation-delay: 0s;
 }
 
-.hero-animate.is-visible .hero-animate-item:nth-child(2) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
-}
-
-.hero-animate.is-visible .hero-animate-item:nth-child(3) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.32s forwards;
-}
-
-.hero-animate.is-visible .hero-animate-item:nth-child(4) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.44s forwards;
-}
-
-.hero-animate.is-visible .hero-animate-item:nth-child(5) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.56s forwards;
-}
-
-.hero-animate.is-visible .hero-animate-item:nth-child(6) {
-  animation: heroItemIn 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.68s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate .hero-animate-item {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
 /* ───────────────────────────────────────────────
@@ -360,10 +464,123 @@ input:focus, textarea:focus, select:focus {
   inset: 0;
   z-index: 9997;
   pointer-events: none;
-  opacity: 0.04;
+  opacity: 0.065;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   background-repeat: repeat;
+}
+
+/* ───────────────────────────────────────────────
+   ArrowMotif sequential pulse (scroll indicator)
+   ─────────────────────────────────────────────── */
+
+@keyframes arrow-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  60% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+}
+
+.arrow-scroll-indicator polyline:nth-child(1) {
+  animation: arrow-pulse 1.8s ease-in-out infinite;
+}
+
+.arrow-scroll-indicator polyline:nth-child(2) {
+  animation: arrow-pulse 1.8s ease-in-out infinite 0.2s;
+}
+
+.arrow-scroll-indicator polyline:nth-child(3) {
+  animation: arrow-pulse 1.8s ease-in-out infinite 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-scroll-indicator polyline {
+    animation: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Glass cards em fundo navy — padrao Atlas Stat Band (21st.dev)
+   ─────────────────────────────────────────────── */
+
+.glass-card {
+  background: linear-gradient(165deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 158, 226, 0.38);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 26px rgba(0, 158, 226, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .glass-card:hover { transform: none; transition: none; }
+}
+
+/* Eyebrow editorial — label uppercase com tracking largo */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ───────────────────────────────────────────────
+   Photo tiles — bento gallery (adaptado do
+   Interactive Bento Gallery do 21st.dev)
+   ─────────────────────────────────────────────── */
+
+.photo-tile {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.photo-tile:hover img {
+  transform: scale(1.045);
+}
+
+.photo-tile .photo-tile-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 20px;
+  background: linear-gradient(to top, rgba(6, 16, 27, 0.72) 0%, rgba(6, 16, 27, 0.18) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.photo-tile:hover .photo-tile-overlay {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-tile img { transition: none; }
+  .photo-tile:hover img { transform: none; }
+  .photo-tile .photo-tile-overlay { opacity: 1; }
 }
 
 /* ───────────────────────────────────────────────

@@ -13,38 +13,72 @@ interface Props {
 const { sectionTitle, badge, pains } = Astro.props;
 ---
 
-<section class="py-28 md:py-36 bg-surface">
-  <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
-    <div class="text-center" data-animate>
-      {badge && (
-        <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-6">
-          <span>&#10022;</span>
-          {badge}
-        </span>
-      )}
-      <h2 class="text-text-primary">
-        {sectionTitle}
-      </h2>
-    </div>
+<section class="bg-surface relative">
 
-    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-[30px]">
-      {pains.map((pain, i) => (
-        <div class="flex gap-5 p-8 rounded-[30px] bg-surface-cream border border-border shadow-card hover:shadow-card-hover hover:border-primary/20 transition-all duration-300 ease-kora" data-animate data-delay={`${i * 100}`}>
-          <div class="shrink-0 mt-1">
-            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="m15 9-6 6"/>
-                <path d="m9 9 6 6"/>
-              </svg>
-            </div>
+  <!-- Mobile: layout normal -->
+  <div class="md:hidden py-28">
+    <div class="mx-auto max-w-[1400px] px-5">
+      <div class="flex flex-col mb-12">
+        {badge && (
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#0B1B2B]/[0.05] border border-black/[0.08] px-4 py-2 text-xs font-bold tracking-wider text-[#0B1B2B]/75 uppercase mb-6 self-start">
+            <span>&#10022;</span>
+            {badge}
+          </span>
+        )}
+        <h2 class="font-heading font-bold text-text-primary text-[2rem] leading-[105%] tracking-[-0.04em] max-w-[560px]">
+          {sectionTitle}
+        </h2>
+        <p class="mt-4 text-text-secondary text-base font-normal leading-relaxed max-w-[340px]">
+          Se você reconhece alguma dessas situações, a contabilidade que você tem hoje pode estar custando mais do que você pensa.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-5">
+        {pains.map((pain, i) => (
+          <div class="group relative rounded-[24px] bg-white border border-border p-8 overflow-hidden transition-all duration-300 hover:shadow-card hover:border-primary/25">
+            <div class="absolute top-0 left-0 right-0 h-[3px] bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-[24px]"></div>
+            <span class="text-[11px] font-bold tracking-widest text-primary/70 uppercase">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-3 font-heading font-bold text-text-primary text-[1.35rem] leading-[115%] tracking-[-0.03em]">{pain.title}</h3>
+            <p class="mt-4 text-text-secondary leading-relaxed font-normal text-[15px]">{pain.description}</p>
+            <span class="absolute bottom-4 right-6 font-heading font-bold text-[6rem] text-[#0B1B2B]/[0.05] leading-none select-none pointer-events-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </div>
-          <div>
-            <h3 class="font-heading text-lg text-text-primary">{pain.title}</h3>
-            <p class="mt-3 text-text-secondary leading-relaxed font-normal text-[15px]">{pain.description}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop: headline + cards (sem sticky) -->
+  <div class="hidden md:block py-28">
+    <div class="mx-auto max-w-[1400px] px-8 lg:px-16">
+      <div class="text-center mb-16" data-animate>
+        {badge && (
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#0B1B2B]/[0.05] border border-black/[0.08] px-4 py-2 text-xs font-bold tracking-wider text-[#0B1B2B]/75 uppercase mb-8">
+            <span>&#10022;</span>
+            {badge}
+          </span>
+        )}
+        <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(2.5rem, 4.5vw, 4.5rem);">
+          {sectionTitle}
+        </h2>
+        <p class="mt-6 text-text-secondary text-lg leading-relaxed font-normal max-w-md mx-auto">
+          Se você reconhece alguma dessas situações, a contabilidade que você tem hoje pode estar custando mais do que você pensa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-5">
+        {pains.map((pain, i) => (
+          <div
+            class="group relative rounded-[24px] bg-white border border-border p-8 md:p-10 overflow-hidden transition-all duration-300 hover:shadow-card hover:border-primary/25"
+            data-animate
+            data-delay={`${i * 80}`}
+          >
+            <div class="absolute top-0 left-0 right-0 h-[3px] bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-[24px]"></div>
+            <span class="text-[11px] font-bold tracking-widest text-primary/70 uppercase">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-3 font-heading font-bold text-text-primary text-[1.35rem] md:text-[1.55rem] leading-[115%] tracking-[-0.03em]">{pain.title}</h3>
+            <p class="mt-4 text-text-secondary leading-relaxed font-normal text-[15px]">{pain.description}</p>
+            <span class="absolute bottom-4 right-6 font-heading font-bold text-[6rem] text-[#0B1B2B]/[0.05] leading-none select-none pointer-events-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 </section>

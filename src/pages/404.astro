@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada | Schuck & Martins Contabilidade"
+  description="A página que você procura não existe. Volte para a home da Schuck & Martins Contabilidade."
+>
+  <Header slot="header" currentPage="/" />
+
+  <section class="flex-1 flex items-center py-32 md:py-40 bg-surface">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 w-full">
+      <div class="max-w-xl">
+        <span class="font-heading font-bold text-primary/20 leading-none select-none" style="font-size: clamp(6rem, 18vw, 14rem);">404</span>
+        <h1 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em] mt-4" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">
+          Essa página não existe.
+        </h1>
+        <p class="mt-5 text-text-secondary text-lg leading-relaxed font-normal">
+          O endereço que você acessou não foi encontrado. Pode ter sido removido ou o link está incorreto.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full bg-primary text-white px-7 py-3.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 hover:opacity-90"
+          >
+            Ir para a home
+          </a>
+          <a
+            href="/servicos"
+            class="inline-flex items-center gap-2 rounded-full border border-text-primary/20 text-text-primary px-7 py-3.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 hover:border-text-primary/40"
+          >
+            Ver serviços
+          </a>
+          <a
+            href="https://wa.me/555128500105?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-text-primary/20 text-text-primary px-7 py-3.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 hover:border-text-primary/40"
+          >
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

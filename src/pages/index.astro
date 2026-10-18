@@ -6,14 +6,23 @@ import Hero from '../components/sections/Hero.astro';
 import SocialProofBar from '../components/sections/SocialProofBar.astro';
 import PainPoints from '../components/sections/PainPoints.astro';
 import Solution from '../components/sections/Solution.astro';
+import HowWeWork from '../components/sections/HowWeWork.astro';
 import CaseHighlight from '../components/sections/CaseHighlight.astro';
+import OfficeShowcase from '../components/sections/OfficeShowcase.astro';
 import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import FAQ from '../components/sections/FAQ.astro';
 import CtaSection from '../components/sections/CtaSection.astro';
+import ArrowMotif from '../components/ui/ArrowMotif.astro';
+import { getCollection } from 'astro:content';
+
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout
-  title="Schuck & Martins Contabilidade | Planejamento Tributario Proativo"
-  description="Contabilidade que faz planejamento tributario antes do problema aparecer. 280 empresas ja pagam menos imposto. Fale com a gente no WhatsApp."
+  title="Contabilidade Proativa em Lajeado/RS | Schuck & Martins"
+  description="Contabilidade com planejamento tributário proativo em Lajeado/RS e Vale do Taquari. Equipe própria de contabilidade, tributário e societário. Fale com a gente no WhatsApp."
 >
   <Header slot="header" currentPage="/" />
 
@@ -21,113 +30,160 @@ import CtaSection from '../components/sections/CtaSection.astro';
     variant="home"
     badge="Contabilidade proativa"
     headline="Menos imposto. Mais resultado."
-    subheadline="A Schuck & Martins faz planejamento tributario antes do problema aparecer. 280 empresas ja pagam menos imposto por causa disso."
-    secondaryCta="Conheca nossos servicos"
+    headlineSub="Escritório de contabilidade em Lajeado e no Vale do Taquari"
+    subheadline="A Schuck & Martins faz planejamento tributário antes do problema aparecer. Escritório em Lajeado, atendendo o Vale do Taquari e clientes em todo o Brasil."
+    secondaryCta="Conheça nossos serviços"
     secondaryCtaHref="/servicos"
   />
 
   <SocialProofBar
     stats={[
-      { number: '280', label: 'clientes ativos em todo o Brasil' },
-      { number: '19', label: 'especialistas na equipe' },
-      { number: '+6 anos', label: 'de operacao ininterrupta' },
-      { number: 'CRC RS-100082', label: 'registro ativo no CRC' },
+      { number: 'Lajeado/RS', label: 'escritório próprio no Vale do Taquari' },
+      { number: 'Equipe própria', label: 'contabilidade, tributário e societário' },
+      { number: '+6 anos', label: 'de operação ininterrupta' },
+      { number: 'R$50M', label: 'economizados para nossos clientes' },
     ]}
   />
 
   <PainPoints
-    badge="O problema"
-    sectionTitle="Reconhece alguma dessas situacoes?"
+    sectionTitle="Reconhece alguma dessas situações?"
     pains={[
       {
-        title: 'Imposto alto sem explicacao',
-        description: 'Voce paga a guia todo mes, mas ninguem nunca sentou com voce pra mostrar se da pra pagar menos. O numero chega pronto e voce aceita.',
+        title: 'Imposto alto sem explicação',
+        description: 'Você paga a guia todo mês, mas ninguém nunca sentou com você pra mostrar se dá pra pagar menos. O número chega pronto e você aceita.',
       },
       {
         title: 'Contador que some',
-        description: 'Voce manda mensagem, espera dois dias, manda de novo. A resposta vem generica, quando vem. Decisoes ficam paradas porque falta uma informacao que o contador nao responde.',
+        description: 'Você manda mensagem, espera dois dias, manda de novo. A resposta vem genérica, quando vem. Decisões ficam paradas porque falta uma informação que o contador não responde.',
       },
       {
         title: 'Medo do Fisco',
-        description: 'Voce nao tem certeza se esta tudo certo. Obrigacoes fiscais, prazos, enquadramentos. A duvida fica, e junto com ela o medo de uma multa que voce nem sabe que existe.',
+        description: 'Você não tem certeza se está tudo certo. Obrigações fiscais, prazos, enquadramentos. A dúvida fica, e junto com ela o medo de uma multa que você nem sabe que existe.',
       },
       {
         title: 'Zero visibilidade financeira',
-        description: 'Voce fatura, paga fornecedor, paga imposto, e no fim do mes nao sabe quanto sobrou de verdade. A contabilidade entrega numeros, mas ninguem traduz o que eles significam pro seu caixa.',
+        description: 'Você fatura, paga fornecedor, paga imposto, e no fim do mês não sabe quanto sobrou de verdade. A contabilidade entrega números, mas ninguém traduz o que eles significam pro seu caixa.',
       },
     ]}
   />
 
   <Solution
-    badge="A solucao"
     sectionTitle="O que muda quando a contabilidade trabalha a seu favor"
     diferenciais={[
       {
         icon: 'chart',
-        title: 'Planejamento tributario proativo',
-        description: 'A gente nao espera voce perguntar se o imposto esta alto. A equipe tributaria analisa seu regime, suas operacoes e suas notas todo mes. Se existe forma legal de pagar menos, voce fica sabendo antes da guia sair.',
+        title: 'Planejamento tributário proativo',
+        description: 'A gente não espera você perguntar se o imposto está alto. A equipe tributária analisa seu regime, suas operações e suas notas todo mês. Se existe forma legal de pagar menos, você fica sabendo antes da guia sair.',
       },
       {
         icon: 'message',
-        title: 'Contador acessivel, de verdade',
-        description: 'Cada cliente tem um grupo de WhatsApp com a equipe responsavel. Duvida respondida no mesmo dia. Reuniao quando voce precisa, nao quando encaixa na agenda do escritorio.',
+        title: 'Contador acessível, de verdade',
+        description: 'Cada cliente tem um grupo de WhatsApp com a equipe responsável. Dúvida respondida no mesmo dia. Reunião quando você precisa, não quando encaixa na agenda do escritório.',
       },
       {
         icon: 'bar-chart',
-        title: 'Informacao em tempo real',
-        description: 'Voce acompanha o que esta acontecendo na sua empresa sem esperar o fechamento do mes. Relatorios atualizados, numeros traduzidos, decisoes com base em dado concreto.',
+        title: 'Informação em tempo real',
+        description: 'Você acompanha o que está acontecendo na sua empresa sem esperar o fechamento do mês. Relatórios atualizados, números traduzidos, decisões com base em dado concreto.',
       },
       {
         icon: 'shield',
-        title: 'Especialistas em Lucro Real e COMPETE ES',
-        description: 'Empresas de medio porte e operacoes complexas precisam de contabilidade que entenda regimes tributarios alem do Simples. A Schuck & Martins tem equipe dedicada a Lucro Real e e referencia no programa COMPETE ES do Espirito Santo.',
+        title: 'Especialistas em Lucro Real',
+        description: 'Empresas de médio porte e operações complexas precisam de contabilidade que entenda regimes tributários além do Simples. A Schuck & Martins tem equipe própria de contabilidade, tributário e societário, dedicada a Lucro Real e a grupos com mais de um CNPJ.',
       },
     ]}
   />
 
+  <HowWeWork />
+
   <CaseHighlight
-    badge="Case real"
-    sectionTitle="R$60 mil a menos de imposto. Todo mes."
-    description="A Sul Doces fatura entre R$1,5 milhao e R$2 milhoes por mes. Quando chegou na Schuck & Martins, pagava 8% de imposto sobre o faturamento. Depois do planejamento tributario, a aliquota caiu para 2%. O resultado: mais de R$60 mil de economia mensal — dinheiro que voltou pro caixa da empresa."
+    sectionTitle="Mais de R$700 mil a menos de imposto. Todo ano."
+    description="Quando chegou na Schuck & Martins, a Sul Doces pagava 8% de imposto sobre o faturamento. Depois do planejamento tributário, a alíquota caiu para 2%. O resultado: mais de R$700 mil por ano de economia, dinheiro que voltou pro caixa da empresa."
+    badge="Estudo de caso: Sul Doces"
     cta="Quer saber quanto sua empresa pode economizar? Fale com a gente"
-    statBefore="8%"
-    statAfter="2%"
-    statBeforeLabel="Aliquota anterior"
-    statAfterLabel="Aliquota atual"
   />
 
+  <OfficeShowcase />
+
   <ServicesGrid
-    badge="Servicos"
     sectionTitle="O que fazemos pela sua empresa"
     services={[
       {
         title: 'Contabilidade Mensal para Empresas',
-        description: 'Impostos, escrituracao, folha de pagamento e obrigacoes fiscais num servico so. A equipe acompanha a operacao todo mes e avisa antes de qualquer prazo vencer. Simples Nacional, Lucro Presumido e Lucro Real.',
+        description: 'Impostos, escrituração, folha de pagamento e obrigações fiscais num serviço só. A equipe acompanha a operação todo mês e avisa antes de qualquer prazo vencer. Simples Nacional, Lucro Presumido e Lucro Real.',
       },
       {
-        title: 'Societario, Abertura e Movimentacoes',
-        description: 'Da abertura do CNPJ ate a baixa. Contrato social, entrada e saida de socios, mudanca de endereco, alvaras, inscricoes e regularizacao. Cada etapa conduzida sem voce precisar correr atras de orgao publico.',
+        title: 'Societário, Abertura e Movimentações',
+        description: 'Da abertura do CNPJ até a baixa. Contrato social, entrada e saída de sócios, mudança de endereço, alvarás, inscrições e regularização. Cada etapa conduzida sem você precisar correr atrás de órgão público.',
       },
       {
-        title: 'Declaracoes de IR e Pessoa Fisica',
-        description: 'IRPF, malha fina, produtor rural, ganho de capital e carne-leao. Analise completa de bens, rendimentos e deducoes pra voce declarar certo e pagar o minimo possivel dentro da lei.',
+        title: 'Declarações de IR e Pessoa Física',
+        description: 'IRPF, malha fina, produtor rural, ganho de capital e carnê-leão. Análise completa de bens, rendimentos e deduções pra você declarar certo e pagar o mínimo possível dentro da lei.',
       },
       {
-        title: 'Planejamento e Consultoria Tributaria',
-        description: 'Revisao da carga tributaria, comparativo entre regimes e recuperacao de impostos pagos a mais. Pra empresas que cresceram e precisam de analise tecnica antes de tomar decisao fiscal.',
+        title: 'Planejamento e Consultoria Tributária',
+        description: 'Revisão da carga tributária, comparativo entre regimes e recuperação de impostos pagos a mais. Pra empresas que cresceram e precisam de análise técnica antes de tomar decisão fiscal.',
       },
       {
-        title: 'Organizacao Financeira e Gestao Empresarial',
-        description: 'Fluxo de caixa, analise de resultados, indicadores de gestao e diagnostico empresarial. Pra quem fatura mas nao sabe quanto sobra de lucro no fim do mes.',
+        title: 'Organização Financeira e Gestão Empresarial',
+        description: 'Fluxo de caixa, análise de resultados, indicadores de gestão e diagnóstico empresarial. Pra quem fatura mas não sabe quanto sobra de lucro no fim do mês.',
       },
     ]}
-    linkText="Ver todos os servicos"
+    linkText="Ver todos os serviços"
     linkHref="/servicos"
   />
 
+  <FAQ />
+
+  {latestPosts.length > 0 && (
+    <section class="py-20 md:py-28 bg-surface-cream">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+        <div class="mb-10 md:mb-12 flex flex-wrap items-end justify-between gap-6" data-animate>
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.06] px-4 py-2 text-[11px] font-bold tracking-wider uppercase mb-6" style="color: #676668;">
+              <span>&#10022;</span>
+              Do nosso blog
+            </span>
+            <h2 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">
+              Contabilidade explicada sem jargão
+            </h2>
+            <p class="mt-4 text-text-secondary text-base md:text-lg max-w-xl leading-relaxed font-normal">
+              Impostos, regimes e gestão do jeito que o empresário de Lajeado e do Vale do Taquari precisa: direto e com números.
+            </p>
+          </div>
+          <a href="/blog" class="inline-flex items-center gap-2 text-sm font-semibold text-primary shrink-0">
+            Ver todos os artigos
+            <ArrowMotif size={14} direction="right" class="text-current" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          {latestPosts.map((post, i) => (
+            <a
+              href={`/blog/${post.id}/`}
+              class="group flex flex-col p-7 rounded-[24px] bg-white border border-black/[0.06] shadow-card hover:shadow-card-hover transition-all duration-300 ease-kora hover:-translate-y-1"
+              data-animate
+              data-delay={`${i * 80}`}
+            >
+              <span class="inline-flex self-start items-center gap-2 rounded-full bg-primary/[0.07] px-3.5 py-1.5 text-[11px] font-bold tracking-wider uppercase text-primary mb-5">
+                {post.data.category}
+              </span>
+              <h3 class="font-heading font-bold text-text-primary leading-[1.22] tracking-[-0.02em] group-hover:text-primary transition-colors duration-300" style="font-size: 1.2rem;">
+                {post.data.title}
+              </h3>
+              <span class="mt-6 pt-5 border-t border-black/[0.05] inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                Ler artigo
+                <ArrowMotif size={14} direction="right" class="text-current" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <CtaSection
-    headline="280 empresas ja trocaram duvida por clareza"
-    subheadline="Conversa sem compromisso. Voce conta sua situacao, a gente mostra o que pode mudar."
+    headline="Troque dúvida por clareza"
+    subheadline="Conversa sem compromisso. Você conta sua situação, a gente mostra o que pode mudar."
   />
 
   <Footer slot="footer" />

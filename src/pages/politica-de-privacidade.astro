@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Política de Privacidade | Schuck & Martins Contabilidade"
+  description="Saiba como a Schuck & Martins Contabilidade trata dados pessoais no site: cookies, analytics, finalidades, compartilhamento e seus direitos conforme a LGPD."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://schuckemartins.com.br' },
+      { '@type': 'ListItem', position: 2, name: 'Política de Privacidade', item: 'https://schuckemartins.com.br/politica-de-privacidade' },
+    ],
+  }}
+>
+  <Header slot="header" />
+
+  <section class="relative overflow-hidden pt-32 pb-10 md:pt-40 md:pb-14 bg-surface">
+    <div class="relative mx-auto max-w-[840px] px-5 md:px-8">
+      <h1 class="font-heading font-bold text-text-primary leading-[105%] tracking-[-0.04em]" style="font-size: clamp(1.9rem, 4vw, 3rem);">
+        Política de Privacidade
+      </h1>
+      <p class="mt-5 text-text-secondary leading-relaxed text-base md:text-lg font-normal">
+        Última atualização: 3 de agosto de 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28 bg-surface">
+    <div class="mx-auto max-w-[840px] px-5 md:px-8">
+      <div class="legal-body">
+
+        <p>Esta Política de Privacidade explica como a <strong>Schuck &amp; Martins Contabilidade</strong> (CRC RS-100082), com sede na Av. Sete de Setembro, 277, Sala 102, Florestal, Lajeado/RS, CEP 95900-718, trata os dados pessoais coletados por meio do site schuckemartins.com.br, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+
+        <h2>1. Quais dados coletamos</h2>
+        <p><strong>Dados de navegação.</strong> Ao visitar o site, coletamos automaticamente, mediante seu consentimento para cookies não essenciais: endereço IP, tipo de dispositivo e navegador, páginas visitadas, tempo de permanência, origem do acesso (incluindo parâmetros de campanha, como UTMs) e identificadores de cliques de anúncios (como gclid e fbclid).</p>
+        <p><strong>Dados fornecidos por você.</strong> O site não possui formulários de cadastro. O contato acontece pelo WhatsApp ou telefone: ao iniciar uma conversa, você nos fornece voluntariamente seu nome, número de telefone e as informações que decidir compartilhar. Esses dados são usados exclusivamente para o atendimento solicitado.</p>
+
+        <h2>2. Cookies e consentimento</h2>
+        <p>Na primeira visita, exibimos um aviso de cookies com as opções de aceitar ou recusar. Utilizamos:</p>
+        <ul>
+          <li><strong>Cookies essenciais:</strong> necessários pro funcionamento básico do site e pra guardar sua escolha de consentimento. Não dependem de autorização.</li>
+          <li><strong>Cookies de análise (Google Analytics):</strong> medem audiência e comportamento de navegação de forma agregada, pra melhorarmos o site. Só são ativados com o seu consentimento.</li>
+          <li><strong>Cookies de publicidade:</strong> permitem medir e personalizar anúncios em plataformas como Google e Meta. Só são ativados com o seu consentimento.</li>
+        </ul>
+        <p>Você pode recusar os cookies não essenciais no próprio aviso, sem prejuízo à navegação. Também pode apagar os cookies a qualquer momento nas configurações do navegador; nesse caso, o aviso de consentimento será exibido novamente.</p>
+
+        <h2>3. Finalidades e bases legais</h2>
+        <ul>
+          <li><strong>Atendimento a solicitações de contato:</strong> execução de procedimentos preliminares a pedido do titular (art. 7º, V, da LGPD).</li>
+          <li><strong>Análise de audiência e melhoria do site:</strong> consentimento (art. 7º, I).</li>
+          <li><strong>Medição e personalização de anúncios:</strong> consentimento (art. 7º, I).</li>
+          <li><strong>Segurança do site e prevenção a fraudes:</strong> legítimo interesse (art. 7º, IX).</li>
+        </ul>
+
+        <h2>4. Com quem compartilhamos dados</h2>
+        <p>Não vendemos dados pessoais. Compartilhamos dados de navegação apenas com os fornecedores de tecnologia que operam o site e as medições, cada um dentro da sua finalidade:</p>
+        <ul>
+          <li><strong>Google</strong> (Google Analytics e Google Tag Manager): análise de audiência e gerenciamento de tags.</li>
+          <li><strong>Meta Platforms</strong> (Facebook e Instagram): medição de campanhas publicitárias, quando consentido.</li>
+          <li><strong>Cloudflare:</strong> hospedagem, rede de distribuição de conteúdo e segurança do site.</li>
+          <li><strong>WhatsApp (Meta):</strong> canal de atendimento, quando você inicia a conversa.</li>
+        </ul>
+        <p>Esses fornecedores podem processar dados em servidores localizados fora do Brasil. Nesses casos, a transferência internacional ocorre com base nas salvaguardas previstas na LGPD e nos compromissos de proteção de dados assumidos por cada fornecedor.</p>
+
+        <h2>5. Por quanto tempo guardamos os dados</h2>
+        <p>Dados de navegação e estatísticas são mantidos pelos prazos padrão das ferramentas de análise utilizadas. Dados de atendimento (conversas iniciadas por você) são mantidos pelo tempo necessário ao atendimento e ao cumprimento de obrigações legais. Após esses prazos, os dados são eliminados ou anonimizados.</p>
+
+        <h2>6. Seus direitos</h2>
+        <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, anonimização ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamentos, e revogação do consentimento.</p>
+        <p>Pra exercer qualquer um desses direitos, fale com a gente pelos canais abaixo. Responderemos no menor prazo possível, dentro dos limites da lei.</p>
+
+        <h2>7. Segurança</h2>
+        <p>Adotamos medidas técnicas e organizacionais adequadas pra proteger os dados pessoais contra acessos não autorizados, perda, alteração ou divulgação indevida, incluindo criptografia de tráfego (HTTPS) e controle de acesso às ferramentas utilizadas.</p>
+
+        <h2>8. Atualizações desta política</h2>
+        <p>Esta política pode ser atualizada pra refletir mudanças no site, nas ferramentas utilizadas ou na legislação. A versão vigente estará sempre disponível nesta página, com a data da última atualização no topo.</p>
+
+        <h2>9. Contato</h2>
+        <p>Dúvidas ou solicitações sobre esta política e sobre o tratamento de dados pessoais podem ser encaminhadas à Schuck &amp; Martins Contabilidade:</p>
+        <ul>
+          <li>Telefone e WhatsApp: (51) 2850-0105</li>
+          <li>Endereço: Av. Sete de Setembro, 277, Sala 102, Florestal, Lajeado/RS, CEP 95900-718</li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style is:global>
+  .legal-body > * + * {
+    margin-top: 1.15rem;
+  }
+  .legal-body p,
+  .legal-body li {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .legal-body h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    margin-top: 2.5rem;
+  }
+  .legal-body strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  .legal-body ul {
+    padding-left: 1.4rem;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .legal-body ul li::marker {
+    color: var(--color-primary);
+  }
+  .legal-body a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

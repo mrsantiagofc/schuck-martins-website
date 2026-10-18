@@ -12,7 +12,7 @@ interface Props {
 const { title, context, problem, solution, result, highlight, delay } = Astro.props;
 ---
 
-<article class="rounded-[30px] bg-surface-cream border border-border overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 ease-kora" data-animate data-delay={delay}>
+<article class="card-hover rounded-[30px] bg-white border border-black/[0.06] overflow-hidden shadow-card" data-animate data-delay={delay}>
   {highlight && (
     <div class="bg-gradient-to-r from-primary to-primary-dark px-6 py-3">
       <p class="font-heading font-bold text-white text-center text-xs uppercase tracking-wider">
@@ -33,7 +33,7 @@ const { title, context, problem, solution, result, highlight, delay } = Astro.pr
         <p class="text-text-secondary leading-relaxed font-normal text-[15px]">{problem}</p>
       </div>
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Solucao</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Solução</p>
         <p class="text-text-secondary leading-relaxed font-normal text-[15px]">{solution}</p>
       </div>
       <div class="bg-white rounded-2xl p-6 border border-border">

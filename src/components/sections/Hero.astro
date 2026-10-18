@@ -1,6 +1,19 @@
 ---
+import { Picture } from 'astro:assets';
+import BadgeWithAnimatedBorder from '../BadgeWithAnimatedBorder.astro';
+import ArrowMotif from '../ui/ArrowMotif.astro';
+import MagneticButton from '../ui/MagneticButton.astro';
+import fachada from '../../assets/photos/office-novo/toten.jpg';
+
+const sectors = [
+  'Indústria', 'Construção civil', 'Comércio e varejo', 'Saúde',
+  'Agronegócio', 'Serviços', 'Transporte e logística', 'Alimentação',
+  'Tecnologia', 'Profissionais liberais',
+];
+
 interface Props {
   headline: string;
+  headlineSub?: string;
   subheadline: string;
   badge?: string;
   cta?: string;
@@ -12,10 +25,11 @@ interface Props {
 
 const {
   headline,
+  headlineSub,
   subheadline,
   badge,
   cta = 'Fale com a gente no WhatsApp',
-  ctaHref = 'https://wa.me/555128500105',
+  ctaHref = 'https://wa.me/555128500105?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.',
   secondaryCta,
   secondaryCtaHref,
   variant = 'internal',
@@ -24,12 +38,21 @@ const {
 
 {variant === 'home' ? (
   <section class="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-32 lg:pt-48 lg:pb-36 bg-[#F8F8F5]">
-    <!-- Decorative gradient blob right side -->
-    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] opacity-[0.07] pointer-events-none" aria-hidden="true">
-      <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#0069b1_0%,transparent_70%)]"></div>
+    <!-- Decorative gradient blobs — animated + parallax -->
+    <div class="blob-parallax absolute top-[calc(50%-350px)] right-0 w-[700px] h-[700px] pointer-events-none" data-parallax-speed="0.15" aria-hidden="true">
+      <div class="blob-1 w-full h-full opacity-[0.14]">
+        <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#0069b1_0%,transparent_70%)]"></div>
+      </div>
     </div>
-    <div class="absolute top-[20%] right-[10%] w-[300px] h-[300px] opacity-[0.04] pointer-events-none" aria-hidden="true">
-      <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#009ee2_0%,transparent_65%)]"></div>
+    <div class="blob-parallax absolute top-[15%] right-[8%] w-[350px] h-[350px] pointer-events-none" data-parallax-speed="0.25" aria-hidden="true">
+      <div class="blob-2 w-full h-full opacity-[0.09]">
+        <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#009ee2_0%,transparent_65%)]"></div>
+      </div>
+    </div>
+    <div class="blob-parallax absolute bottom-[10%] left-[5%] w-[280px] h-[280px] pointer-events-none" data-parallax-speed="0.10" aria-hidden="true">
+      <div class="blob-3 w-full h-full opacity-[0.06]">
+        <div class="w-full h-full rounded-full bg-[radial-gradient(circle,#312780_0%,transparent_70%)]"></div>
+      </div>
     </div>
 
     <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
@@ -37,14 +60,20 @@ const {
         <!-- Left content -->
         <div class="hero-animate lg:max-w-[55%]">
           {badge && (
-            <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
-              <span class="text-primary">&#10022;</span>
-              {badge}
-            </span>
+            <div class="hero-animate-item mb-8">
+              <BadgeWithAnimatedBorder text={badge} color="#0069b1" icon="✦" />
+            </div>
           )}
 
-          <h1 class="hero-animate-item text-text-primary text-[2.5rem] sm:text-[3rem] md:text-[4rem] lg:text-[5.5rem] xl:text-[6rem] font-heading font-bold leading-[100%] tracking-[-0.04em] text-left">
-            {headline}
+          <h1 class="hero-animate-item hero-lcp text-left">
+            <span class="block text-text-primary text-[3rem] sm:text-[4rem] md:text-[5rem] lg:text-[5.5rem] xl:text-[6.75rem] font-heading font-bold leading-[100%] tracking-[-0.055em]">
+              {headline}
+            </span>
+            {headlineSub && (
+              <span class="block mt-4 md:mt-5 text-primary font-body font-medium text-[1.1rem] sm:text-[1.25rem] lg:text-[1.4rem] leading-[125%] tracking-[-0.01em]">
+                {headlineSub}
+              </span>
+            )}
           </h1>
 
           <p class="hero-animate-item mt-6 text-text-secondary leading-[140%] text-lg md:text-xl font-normal max-w-[480px] text-left">
@@ -54,17 +83,19 @@ const {
           {(cta || secondaryCta) && (
             <div class="hero-animate-item mt-8 flex flex-wrap items-center gap-3">
               {cta && (
-                <a
-                  href={ctaHref}
-                  target={ctaHref.startsWith('http') ? '_blank' : undefined}
-                  rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-2 rounded-full bg-primary text-white px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] transition-all duration-300 ease-kora hover:opacity-90 hover:scale-[0.98]"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="shrink-0">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                  </svg>
-                  {cta}
-                </a>
+                <MagneticButton>
+                  <a
+                    href={ctaHref}
+                    target={ctaHref.startsWith('http') ? '_blank' : undefined}
+                    rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="btn-cta-primary inline-flex items-center gap-2 rounded-full bg-primary text-white px-5 py-2.5 text-sm font-semibold tracking-[-0.015em] relative overflow-hidden"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="shrink-0 btn-cta-icon relative z-10">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    <span class="relative z-10">{cta}</span>
+                  </a>
+                </MagneticButton>
               )}
               {secondaryCta && secondaryCtaHref && (
                 <a
@@ -80,93 +111,101 @@ const {
             </div>
           )}
 
-          <!-- Avatar stack + Trusted by -->
+          <!-- Selo de confianca -->
           <div class="hero-animate-item mt-8 flex items-center gap-4">
             <div class="avatar-stack">
-              <span class="av" style="background:#0069b1">S</span>
-              <span class="av" style="background:#009ee2">M</span>
-              <span class="av" style="background:#312780">C</span>
-              <span class="av" style="background:#4a9e6b">O</span>
-              <span class="av" style="background:#616161; font-size:10px">+276</span>
+              <span class="av">S</span>
+              <span class="av">M</span>
             </div>
             <p class="text-sm text-text-secondary leading-snug">
-              <strong class="font-bold text-text-primary">280+</strong> empresas atendidas em todo o Brasil
+              <strong class="font-bold text-text-primary">CRC RS-100082</strong> · escritório em Lajeado, atendendo o Vale do Taquari e clientes em todo o Brasil
             </p>
           </div>
         </div>
 
-        <!-- Case Study Card — desktop: absolute bottom-right; mobile: inline below -->
-        <div class="hero-animate-item mt-12 lg:mt-0 lg:ml-8 lg:mb-0 lg:shrink-0 lg:self-end">
-          <a href="/resultados" class="block w-full lg:w-[300px] rounded-2xl bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-lg p-6 relative cursor-pointer transition-shadow duration-300 hover:shadow-xl">
-            <span class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/60 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-700 uppercase mb-4">
-              Estudo de Caso
-            </span>
-            <p class="text-[14px] font-semibold text-text-primary leading-snug">
-              Como a Sul Doces reduziu 75% da carga tributaria
-            </p>
-            <p class="mt-3 text-primary font-heading font-bold text-2xl tracking-[-0.03em]">
-              -R$60k/mes
-            </p>
-            <p class="text-[12px] text-text-secondary font-normal mt-1">em impostos economizados</p>
-          </a>
+        <!-- Painel fotografico da fachada + case card sobreposto -->
+        <div class="hero-animate-item relative mt-14 lg:mt-0 lg:ml-10 lg:shrink-0 lg:self-stretch lg:flex lg:items-end">
+          <div class="relative w-full lg:w-[400px] xl:w-[440px]">
+            <div class="relative rounded-[28px] overflow-hidden aspect-[4/5] lg:aspect-auto lg:h-[520px] xl:h-[560px] shadow-[0_2px_4px_rgba(0,0,0,0.06),0_24px_60px_-16px_rgba(11,27,43,0.35)]">
+              <Picture
+                src={fachada}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                alt="Totem da Schuck & Martins Contabilidade em frente à nova sede em Lajeado/RS"
+                widths={[400, 560, 768, 960, 1200]}
+                sizes="(max-width: 1024px) 100vw, 440px"
+                loading="eager"
+                fetchpriority="high"
+                quality={60}
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1B2B]/55 via-transparent to-transparent" aria-hidden="true"></div>
+              <div class="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-3">
+                <p class="text-white/85 text-[12px] font-semibold leading-snug">
+                  Av. Sete de Setembro, 277 · Sala 102<br/>Lajeado · RS
+                </p>
+                <ArrowMotif size={18} direction="right" class="text-white/60 shrink-0 mb-0.5" />
+              </div>
+            </div>
+
+            <a href="/resultados" class="absolute -top-5 -left-4 sm:-left-8 lg:-left-16 block w-[240px] sm:w-[270px] rounded-2xl bg-white/92 backdrop-blur-md border border-gray-200/60 shadow-lg p-5 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
+              <span class="inline-flex items-center rounded-full border px-3 py-1 text-[10px] font-bold tracking-wider uppercase mb-3" style="background: #F3F3E9; border-color: rgba(0,0,0,0.08); color: #606060;">
+                Estudo de Caso
+              </span>
+              <p class="text-[13px] font-semibold text-text-primary leading-snug">
+                Como a Sul Doces reduziu 75% da carga tributária
+              </p>
+              <p class="mt-2 text-primary font-heading font-bold text-[1.6rem] tracking-[-0.03em]">
+                -R$700k/ano
+              </p>
+              <p class="text-[11px] text-text-secondary font-normal mt-0.5">em impostos economizados</p>
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Carousel de clientes — full-width dentro do hero -->
-    <div class="mt-14 md:mt-20">
-      <div class="mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16 flex items-center justify-between mb-8">
-        <span class="text-[13px] font-bold tracking-widest text-text-secondary/60 uppercase">[ 280+ Empresas Atendidas ]</span>
-        <span class="text-[13px] font-semibold tracking-wide text-text-secondary/40">@2019–2026</span>
-      </div>
-      <div class="relative overflow-hidden">
-        <!-- fade edges na cor do fundo do hero -->
-        <div class="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-[#F8F8F5] to-transparent"></div>
-        <div class="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-[#F8F8F5] to-transparent"></div>
-        <div class="animate-scroll-left flex gap-5 w-max">
-          {[
-            'Sul Doces', 'Metalfort', 'Construtora Valle', 'Ótica Premium',
-            'Auto Posto Central', 'Agro Campos', 'Padaria Vitória', 'MedCenter',
-            'Rede Farma', 'Logística Sul', 'Tech Solutions', 'Grupo Floresta',
-            'Sul Doces', 'Metalfort', 'Construtora Valle', 'Ótica Premium',
-            'Auto Posto Central', 'Agro Campos', 'Padaria Vitória', 'MedCenter',
-            'Rede Farma', 'Logística Sul', 'Tech Solutions', 'Grupo Floresta',
-          ].map((name) => (
-            <div class="flex-shrink-0 w-48 h-20 flex items-center justify-center rounded-2xl bg-white border border-border px-6">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-primary/8 flex items-center justify-center shrink-0">
-                  <span class="text-primary font-heading font-bold text-sm">{name.charAt(0)}</span>
-                </div>
-                <span class="text-sm font-semibold text-text-primary/80 whitespace-nowrap">{name}</span>
-              </div>
+    <!-- Scroll indicator -->
+    <div class="hero-animate-item mt-12 flex flex-col items-center gap-2 text-text-secondary/40">
+      <ArrowMotif size={20} direction="down" class="text-text-secondary/30 arrow-scroll-indicator" />
+    </div>
+
+    <!-- Marquee de setores atendidos -->
+    <div class="mt-10 mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
+      <p class="eyebrow text-text-secondary/50 mb-4">Setores que atendemos</p>
+      <div class="relative overflow-hidden carousel-fade-mask">
+        <div class="animate-scroll-left flex gap-3 w-max" aria-label="Setores atendidos">
+          {[...sectors, ...sectors].map((name) => (
+            <div class="flex-shrink-0 h-11 flex items-center rounded-full bg-white/80 border border-black/[0.06] px-5">
+              <span class="text-[12px] font-semibold text-text-primary/70 whitespace-nowrap">{name}</span>
             </div>
           ))}
         </div>
       </div>
     </div>
+
   </section>
 ) : (
   <section class="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
     <div class="absolute inset-0 bg-gradient-to-b from-surface via-[#EEF4FB]/30 to-surface"></div>
     <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 lg:px-16">
-      <div class="hero-animate max-w-3xl mx-auto text-center">
+      <div class="hero-animate max-w-3xl">
         {badge && (
-          <span class="hero-animate-item inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-primary uppercase mb-8">
-            <span class="text-primary">&#10022;</span>
-            {badge}
-          </span>
+          <div class="hero-animate-item mb-8">
+            <BadgeWithAnimatedBorder text={badge} color="#676668" icon="✦" />
+          </div>
         )}
 
-        <h1 class="hero-animate-item text-text-primary text-[2rem] sm:text-[2.5rem] md:text-[3rem] font-heading font-bold leading-[105%] tracking-[-0.04em]">
+        <h1 class="hero-animate-item hero-lcp text-text-primary text-[2.5rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[6rem] font-heading font-bold leading-[105%] tracking-[-0.055em]">
           {headline}
         </h1>
 
-        <p class="hero-animate-item mt-6 text-text-secondary leading-[130%] text-lg md:text-xl font-normal max-w-xl mx-auto">
+        <p class="hero-animate-item mt-6 text-text-secondary leading-[130%] text-lg md:text-xl font-normal max-w-xl">
           {subheadline}
         </p>
 
         {(cta || secondaryCta) && (
-          <div class="hero-animate-item mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div class="hero-animate-item mt-10 flex flex-wrap items-center gap-4">
             {cta && (
               <a
                 href={ctaHref}
@@ -211,17 +250,92 @@ const {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 2.5px solid #F8F8F5;
-    color: white;
+    border: 1px solid rgba(0, 105, 177, 0.2);
+    background: #ffffff;
+    color: #0069b1;
     font-size: 12px;
     font-weight: 700;
     margin-left: -10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     flex-shrink: 0;
-    font-family: var(--font-body, sans-serif);
+    font-family: var(--font-display, sans-serif);
   }
 
   .av:first-child {
     margin-left: 0;
   }
+
+  .av-count {
+    background: #F5F5EC;
+    color: #0069b1;
+    font-size: 10px;
+    border: 1px solid rgba(0, 105, 177, 0.2);
+  }
+
+  /* Blob float animations */
+  @keyframes blob-drift-1 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    25%       { transform: translate(-30px, 20px) scale(1.04); }
+    50%       { transform: translate(-10px, -25px) scale(0.97); }
+    75%       { transform: translate(20px, 10px) scale(1.02); }
+  }
+
+  @keyframes blob-drift-2 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    30%       { transform: translate(20px, -25px) scale(1.06); }
+    60%       { transform: translate(-15px, 15px) scale(0.94); }
+    80%       { transform: translate(10px, -8px) scale(1.03); }
+  }
+
+  @keyframes blob-drift-3 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    35%       { transform: translate(18px, -20px) scale(1.08); }
+    65%       { transform: translate(-22px, 12px) scale(0.93); }
+  }
+
+  .blob-1 { animation: blob-drift-1 10s ease-in-out infinite; }
+  .blob-2 { animation: blob-drift-2  8s ease-in-out infinite 1.5s; }
+  .blob-3 { animation: blob-drift-3 12s ease-in-out infinite 3s; }
+
+  .blob-parallax {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob-1, .blob-2, .blob-3 { animation: none; }
+    .blob-parallax { transform: none !important; }
+  }
 </style>
+
+<script>
+  function initBlobParallax() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const blobs = document.querySelectorAll<HTMLElement>('[data-parallax-speed]');
+    if (!blobs.length) return;
+
+    let ticking = false;
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        blobs.forEach((blob) => {
+          const speed = parseFloat(blob.dataset.parallaxSpeed || '0');
+          blob.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBlobParallax);
+  } else {
+    initBlobParallax();
+  }
+</script>

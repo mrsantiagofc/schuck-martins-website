@@ -1,22 +1,85 @@
 ---
 import '../styles/global.css';
 import PageTransition from '../components/PageTransition.astro';
+import ConsentBanner from '../components/ui/ConsentBanner.astro';
 
 interface Props {
   title: string;
   description: string;
   canonical?: string;
   ogImage?: string;
+  schema?: object | object[];
 }
 
 const {
   title,
   description,
   canonical = Astro.url.href,
-  ogImage = '/og-image.jpg',
+  ogImage = '/og-image-sede.jpg',
+  schema,
 } = Astro.props;
 
 const siteName = 'Schuck & Martins Contabilidade';
+const absoluteOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, Astro.site).href;
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Schuck & Martins Contabilidade',
+  url: 'https://schuckemartins.com.br',
+};
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': 'https://schuckemartins.com.br/#business',
+  name: 'Schuck & Martins Contabilidade',
+  description: 'Escritório de contabilidade em Lajeado/RS especializado em planejamento tributário proativo e Lucro Real. Atende o Vale do Taquari e clientes em todo o Brasil.',
+  url: 'https://schuckemartins.com.br',
+  telephone: '+55-51-2850-0105',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Sete de Setembro, 277, Sala 102 - Florestal',
+    addressLocality: 'Lajeado',
+    addressRegion: 'RS',
+    postalCode: '95900-718',
+    addressCountry: 'BR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -29.4553415,
+    longitude: -51.9761197,
+  },
+  hasMap: 'https://maps.google.com/?cid=9181883266252952393',
+  areaServed: [
+    { '@type': 'City', name: 'Lajeado' },
+    { '@type': 'City', name: 'Estrela' },
+    { '@type': 'City', name: 'Teutônia' },
+    { '@type': 'City', name: 'Encantado' },
+    { '@type': 'City', name: 'Arroio do Meio' },
+    { '@type': 'Country', name: 'Brasil' },
+  ],
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'CRC',
+    value: 'RS-100082',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '07:30',
+    closes: '17:30',
+  },
+  sameAs: [
+    'https://www.instagram.com/schuck.martinscontab/',
+    'https://www.facebook.com/schuck.martins/',
+    'https://www.linkedin.com/company/schuck-martins/',
+  ],
+  image: 'https://schuckemartins.com.br/og-image-sede.jpg',
+  priceRange: '$$',
+};
 ---
 
 <!doctype html>
@@ -35,7 +98,7 @@ const siteName = 'Schuck & Martins Contabilidade';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="pt_BR" />
 
@@ -43,7 +106,7 @@ const siteName = 'Schuck & Martins Contabilidade';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -58,15 +121,67 @@ const siteName = 'Schuck & Martins Contabilidade';
     />
     <link
       rel="preload"
-      href="/fonts/nexa-400.woff2"
+      href="/fonts/houschka-rounded-500.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
 
+    <!-- Schema JSON-LD: WebSite + LocalBusiness (global) -->
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+    <!-- Schema JSON-LD: page-specific -->
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+
     <slot name="head" />
+
+    <!-- Consent Mode v2 — antes do GTM (default denied, LGPD) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+      if (localStorage.getItem('consent_status') === 'granted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+      }
+    </script>
+    <!-- Google Tag Manager (carregamento adiado pra fora do caminho critico do LCP) -->
+    <!-- dataLayer + Consent Mode ja inicializados inline acima. O gtm.js so carrega -->
+    <!-- na primeira interacao do usuario ou, sem interacao, no idle (timeout ~3.5s). -->
+    <!-- Eventos disparados antes do load ficam empilhados no dataLayer e sao -->
+    <!-- processados quando o GTM carrega e le a fila. -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];var loaded=false,
+    ev=['scroll','mousemove','touchstart','pointerdown','keydown','click'];
+    function load(){if(loaded)return;loaded=true;
+    ev.forEach(function(e){w.removeEventListener(e,load,{passive:true});});
+    w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),
+    dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);}
+    ev.forEach(function(e){w.addEventListener(e,load,{passive:true});});
+    if('requestIdleCallback' in w){w.requestIdleCallback(load,{timeout:3500});}
+    else{setTimeout(load,3500);}
+    })(window,document,'script','dataLayer','GTM-T2D9WXDG');</script>
   </head>
   <body class="min-h-screen flex flex-col bg-surface">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2D9WXDG"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <PageTransition />
     <div id="grain-overlay" aria-hidden="true"></div>
     <slot name="header" />
@@ -74,10 +189,11 @@ const siteName = 'Schuck & Martins Contabilidade';
       <slot />
     </main>
     <slot name="footer" />
+    <ConsentBanner />
 
     <!-- WhatsApp flutuante -->
     <a
-      href="https://wa.me/555128500105"
+      href="https://wa.me/555128500105?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale conosco pelo WhatsApp"
@@ -87,6 +203,121 @@ const siteName = 'Schuck & Martins Contabilidade';
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
       </svg>
     </a>
+
+    <!-- Tracking utilities: external_id, UTMs, fbclid→fbc, whatsapp_click, cta_click, scroll_depth -->
+    <script is:inline>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+
+        function getCookie(name) {
+          var m = document.cookie.match('(^|; )' + name + '=([^;]*)');
+          return m ? decodeURIComponent(m[2]) : null;
+        }
+
+        function getOrCreateExternalId() {
+          var id = localStorage.getItem('orbi_external_id');
+          if (!id) {
+            id = crypto.randomUUID();
+            localStorage.setItem('orbi_external_id', id);
+            document.cookie = 'orbi_external_id=' + id + '; path=/; max-age=63072000; SameSite=Lax';
+          }
+          return id;
+        }
+        window.getOrCreateExternalId = getOrCreateExternalId;
+
+        // Persistencia de UTMs na sessao
+        var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+        var params = new URLSearchParams(location.search);
+        var hasNewUtms = utmKeys.some(function (k) { return params.has(k); });
+        if (hasNewUtms) {
+          var utms = {};
+          utmKeys.forEach(function (k) {
+            var v = params.get(k);
+            if (v) utms[k] = v;
+          });
+          sessionStorage.setItem('orbi_utms', JSON.stringify(utms));
+        }
+
+        function getSavedUtms() {
+          try { return JSON.parse(sessionStorage.getItem('orbi_utms') || '{}'); }
+          catch (e) { return {}; }
+        }
+        window.getSavedUtms = getSavedUtms;
+
+        // fbclid → _fbc (o pixel nem sempre seta sozinho)
+        var fbclid = params.get('fbclid');
+        if (fbclid && !getCookie('_fbc')) {
+          var rootDomain = location.hostname.replace(/^[^.]+/, '');
+          document.cookie = '_fbc=fb.1.' + Date.now() + '.' + fbclid +
+            '; path=/; max-age=7776000; SameSite=Lax; domain=' + rootDomain;
+        }
+
+        document.addEventListener('click', function (e) {
+          var waLink = e.target.closest('a[href*="wa.me"]');
+          if (waLink) {
+            var utms = getSavedUtms();
+            var section = waLink.closest('section[id], [id]');
+
+            // Anexa origem de campanha na mensagem do WhatsApp
+            if (utms.utm_source || utms.utm_campaign) {
+              try {
+                var url = new URL(waLink.getAttribute('href'));
+                var currentText = url.searchParams.get('text') || '';
+                var origin = [utms.utm_source, utms.utm_campaign].filter(Boolean).join('/');
+                if (origin && currentText.indexOf('Origem:') === -1) {
+                  currentText += ' (Origem: ' + origin + ')';
+                  url.searchParams.set('text', currentText);
+                  waLink.setAttribute('href', url.toString());
+                }
+              } catch (err) {}
+            }
+
+            window.dataLayer.push({
+              event: 'whatsapp_click',
+              wa_location: waLink.dataset.waLocation || (section ? section.id : 'unknown'),
+              external_id: getOrCreateExternalId(),
+              fbp: getCookie('_fbp') || undefined,
+              fbc: getCookie('_fbc') || undefined,
+              utm_source: utms.utm_source || undefined,
+              utm_medium: utms.utm_medium || undefined,
+              utm_campaign: utms.utm_campaign || undefined,
+            });
+            return;
+          }
+
+          // CTA principal que nao e WhatsApp
+          var cta = e.target.closest('a.btn-cta-primary, a.btn-cta-primary-light');
+          if (cta) {
+            window.dataLayer.push({
+              event: 'cta_click',
+              cta_text: (cta.textContent || '').trim().slice(0, 80),
+              cta_destination: cta.getAttribute('href') || '',
+              external_id: getOrCreateExternalId(),
+            });
+          }
+        });
+
+        // Scroll depth 25/50/75/90
+        var depths = [25, 50, 75, 90], fired = {}, ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var dh = document.documentElement.scrollHeight - window.innerHeight;
+            if (dh > 0) {
+              var pct = Math.round((window.scrollY / dh) * 100);
+              depths.forEach(function (d) {
+                if (pct >= d && !fired[d]) {
+                  fired[d] = true;
+                  window.dataLayer.push({ event: 'scroll_depth', percent_scrolled: d });
+                }
+              });
+            }
+            ticking = false;
+          });
+        }, { passive: true });
+      })();
+    </script>
 
     <!-- Lenis smooth scroll — parametros Kora -->
     <script>
@@ -111,7 +342,14 @@ const siteName = 'Schuck & Martins Contabilidade';
         requestAnimationFrame(raf)
       }
 
-      initLenis()
+      // Adia o smooth scroll pra depois do LCP: iniciar o loop rAF do Lenis no
+      // load competia com a pintura do elemento LCP (imagem do hero) no main
+      // thread. Scroll nativo funciona ate o Lenis assumir no idle.
+      if ('requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(initLenis, { timeout: 2500 })
+      } else {
+        setTimeout(initLenis, 1500)
+      }
     </script>
 
     <!-- Scroll animations — Kora IntersectionObserver -->
@@ -129,7 +367,7 @@ const siteName = 'Schuck & Martins Contabilidade';
           { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
         )
 
-        document.querySelectorAll('[data-animate], .fade-in-up, .hero-stagger, .hero-animate').forEach((el) => {
+        document.querySelectorAll('[data-animate], .fade-in-up, .hero-stagger').forEach((el) => {
           observer.observe(el)
         })
       }
